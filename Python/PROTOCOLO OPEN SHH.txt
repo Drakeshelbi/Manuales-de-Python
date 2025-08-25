@@ -1,0 +1,120 @@
+PROTOCOLO OPEN SHH
+
+
+CMD >
+
+Winget install Microsoft.openssh.beta
+
+Y
+
+
+services.msc
+
+
+Si no nstalas este 
+
+winget install Microsoft.OpenSSH.Preview
+
+
+Este es para ver ue versione esta disponible
+
+winget search openssh
+
+
+
+Parece que winget solo encontró la versión OpenSSH Preview (Microsoft.OpenSSH.Preview). Puedes intentar instalar esta versión con el siguiente comando:
+
+```powershell
+winget install Microsoft.OpenSSH.Preview
+```
+
+Si necesitas la versión estable de **OpenSSH Server**, te recomiendo instalarla directamente con **PowerShell**:
+
+```powershell
+Add-WindowsCapability -Online -Name OpenSSH.Server~~~~0.0.1.0
+```
+
+Para el cliente:
+```powershell
+Add-WindowsCapability -Online -Name OpenSSH.Client~~~~0.0.1.0
+```
+
+Si tienes problemas con **winget**, verifica si está correctamente configurado con:
+```powershell
+winget --info
+```
+
+Déjame saber si necesitas más ayuda. 🚀
+
+
+
+
+firewall.cpl
+
+Opciones avanzadas
+
+Reglas de entrada > Open ssh
+
+Cambiar A 
+
+DOMINIO
+PRIVADO
+PUBLICO
+
+Aplicar y aceptar
+
+
+En Macc
+SSH
+
+ssh Usuario@192.168.100.57
+
+Are you sure want to continue connegting (yess/no/[fingerprint])?  yess
+Password '1234'
+
+dir
+
+exit
+
+
+cd .ssh
+
+ls
+
+
+
+
+cd /
+c:\ProgramData>Cd ssh
+
+dir
+
+notepad sshd_config
+puedes cambiar el puerto
+
+ejemplo 2022
+ahora en firewall.cpl 
+cambias el puerto y aplicas
+despues reinicias los servicios de open ssh
+
+
+
+ssh Usuario@192.168.100.57 -p 2022
+passwor '123'
+
+
+
+
+INSTALACION DE OPEN SSH EN SERVIDOR DE WINDOWS
+
+Settings
+APPS
+APPS Y FEATURES Y INSTALLAS OPEN SSH
+
+
+CMD + Services.msc
+
+
+
+
+

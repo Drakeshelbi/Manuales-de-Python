@@ -1,0 +1,351 @@
+ADMINISTRACIÓN DE SERVIDORES DE LINUX
+
+Como nos conectamos a la VPS virtual vyper s
+
+Conectarnos desde SSH 
+ssh ubuntu@148.113.171.135
+
+Cambiamos la contraseña escribimos
+passwd 
+current password:  Contraseña Actul
+New password: Nueva contraseña
+Retype new password: Verifica la nueva contraseña
+
+password: password update successfully
+
+pwd debemos estar en home/
+
+Agregamos nuestro usuario
+sudo useradd -m Drake
+
+Le asignamos una contraseña
+sudo password Drake
+new password: Nueva contraseña
+tetype new password: Repite la contraseña
+
+ sudo Drake
+Passwd: La contraseña
+whoami [Comprobamos que estamos en user Drake]
+exit salimos de drake
+
+sudo apt update 	
+
+sudo apt upgrade
+
+INSTALAMOS NUESTRAS HERRAMIENTAS
+sudo apt install neofetch neovim -y
+Argumento -y para dar yes a cada pregunta
+
+mostrar la herramienta
+neofech
+
+sudo nvim /etc/ssh/sshd_config
+#Port 58458
+
+con control x Guardamos los cambios
+
+Ahora reiniciamos el servicio
+sudo systemctl restart ssh   [ssd AVECES]
+
+Después reiniciamos el servidor
+sudo reboot
+
+
+nos volvemos a conectar 
+ssh ubuntu@148.113.171.135
+
+Ahora nos va aparecer el siguiente mensaje 
+@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+@ WARNING: REMOTE HOST IDENTIFICATION HAS CHANGED! @ 
+@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+
+IT IS POSSIBLE THAT SOMEONE IS DOING SOMETHINGS NASTY!
+Someone colud be eavesdropping on you right now (man-in--the-middle attck)!
+It is also posible thata a host key has just been changed.
+The finferprint for the ED25519 key send vy the remote host is
+SHA256:2NpE8SdlNfwwEPnXWCY1w.
+Please contact your system administrator.
+Add correct host eky in /home/Drake/ .ssh/known_host to get rid of this message.
+
+Offending ECDSA key in /home/Drake .ssh/known_hosts:6
+
+
+Es por que existe una carpeta la cual debemos de eliminar
+ELIMINAMOS
+rm ~/ssh/known_hosts
+
+Ahora nos volvemos a conectar
+ssh ubunttu@148.113.171.135
+
+y
+
+Nos pide que nos authentiquemos
+Pasword: Nuestra contraseña
+
+ls
+Creamos el archivo nuevamente
+[/Documents] touch server-config
+
+Ahora comprobamos 
+echo "PORT: 58458"
+
+Si intentamos entrar ahora con el puerto nuevo
+ssh -p 58458 ubuntu@148.113.171.135 
+
+
+si no nos deja es que estamos siendo escuchados por elpuerto 22
+para comprobar 
+
+ssh -p 22 ubuntu@148.113.171.135
+
+
+Como no nos dejo es porque el archivo sshd_config es ingnorado entonces comentamos nuevamente los cambios
+
+# Port 58458
+
+cntrl + x para guardar
+
+Ahora debemos de crear una carpeta
+sudo mkdir -p /etc/systemd/system/ssh.socket.d
+
+Ahora creamos el siguiente archivo
+sudo touch /etc/systemd/sytem/ssh.socket.d/listen.conf
+
+Ahora si 
+sudo nvim/etc/systemd/system/ssh.socket.d/listen.conf
+
+Copiamos esto
+[Socket]
+ListeStream=
+ListenStream=58458
+
+Guardamos con crtl + x
+
+
+Ahora debemos de hacer un reload
+sudo systemctl daemon-reload
+
+
+Ahora reiniciamos el servicio
+sudo systemctl restart ssh.socket
+
+
+Ahora puedes comprobar con
+systemctl status shh
+
+Listo ahora debemos de salirnos del  servidor
+exit
+
+
+Ahora si intentamos conectarnos al puerto 22 para ver si se cambio no nos debería dejar
+ssh -p 22 ubuntu@148.113.171.135
+
+Si no es que se cambio correctamente ahora comprobamos con el nuevo puerto
+
+shh- p 58458 ubuntu@148.113.171.135
+si nos pide contraseña ya quedo el cambio
+
+
+--------------------------------------------------------------
+CREAR EL USUARIO PARA APRENDER MEJOR
+--------------------------------------------------------------
+
+--Agregar usuario
+-- Cambiar password de usuario root
+ssh -p 58455 ubuntu@148.113.171.135
+
+Para eliminar un usuario
+sudo userdel -r Drake
+
+Listar usuarios
+cat etc/psw
+
+sudo useradd -m Shelby
+sudo passwd Shelby
+New pasword
+Retype password:
+
+whoami
+Shelby
+
+sudo mkdir
+[sudo] password for Shelby:
+Shelby is not in the sudpers file.
+
+Este mensaje es por que Shelby no tiene permisos de root ya qu sudo solo se hace con root
+
+Nos salimos de este usuario
+exit
+Para ver como los usuarios sudo
+sudo nvim /etc/sudoers
+
+Para cambiar el usario nuevo a permisos de sudo
+sudo  usermod -aG sudo Shelby
+
+para ver la lista de grupos de users sudo
+cat /etc/group
+
+Filtramos por sudo con grep
+cat /etc/group | grep sudo    ---> Nos aparecería
+sudo
+
+:x: 27:ubuntu, shelby
+
+Bien Ahora Cambiaremos la contraseña de usuario root
+
+sudo passwd root
+New password: INTORDUCE LA NUEVA CONTRASEÑA
+Retype new Password: REPITE LA NUEVA CONTRASEÑA
+passwd: pasword update successfully  SE CAMBIO CORRECTAMENTE
+
+Comprobamos entrando como root
+su root
+Password:
+ Ya estaríamos como root
+como root
+nvim /etc/ssh/sshd_config
+
+Modificaremos el archivo para habilitar el modo estricto desmarcamos lo siguiente
+LoginGraceTime 120
+PermitRootLogin no
+StrictModes yes 
+
+
+Si guardamos Cntrl + x
+
+dedemos de reiniciar el servicio
+sudo systemctl restart ssh
+salimos de root
+exit
+
+ssh -p 58458 root@148.113.1711.135
+
+no nos debería dejar entrar como root
+
+pero si debería dejarnos entrar como Ubuntu
+
+ssh -p 58458 ubuntu@145.113.171.135
+debria de dejarnos
+
+y ahora podemos entrar desde ahí como root dentro del servidor
+su root
+
+--------------------------------------------------------------
+Configuración de la Shell
+--------------------------------------------------------------
+Ver el tipo de shell que estamos usando
+
+echo $SHELL
+/bin/bash --> Este es el tipo que estamos usandp
+
+EN QUE RUTA ESTAMOS
+pwd
+/home/Ubuntu   ---> Esta el la ruta donde nos encontramos
+
+su Shelby
+contraseña
+
+
+echo $SHELL
+/bin/sh
+
+para eso como root
+
+su root
+
+chsh -s /bin//bash Shelby
+su Shelby
+
+cd
+
+pwd
+/home/Shelby
+
+ls -la
+
+nvim .bashrc
+
+HISTTIMEFORMAT="%F %T "
+
+El editor de texto tambie se puede
+nano .bashrc
+---------------------------------------------------
+# History Config
+HISTTIMEFORMAT="%F %T "
+HISTCONTROL=ignoredups
+HISTSIZE=2000
+HISTFILESIZE=2000
+
+
+# Aliases forma de escribir comandos que ejecuten otros comandos
+
+alias ..='cd ..;pwd'
+-------------------------------------------------------
+Grabamos con cntrl + x
+
+Y cada que  realizamos un cambio debemos aplicar
+
+source .bashrc
+Ahora si probamos el ..
+Verificamos en donde estamos con 
+pwd debriamos des estar --> /home/Shelby
+ Ahora ..
+Nos debria de sacar un directorio en este caso
+/home
+
+Ahora debemos de configurar ... para sacarnos a dos directorios antes
+
+cd
+
+nvim .bashcr
+
+---------------------------------------------------
+# History Config
+HISTTIMEFORMAT="%F %T "
+HISTCONTROL=ignoredups
+HISTSIZE=2000
+HISTFILESIZE=2000
+
+
+# Aliases forma de escribir comandos que ejecuten otros comandos
+
+alias ..='cd ..;pwd'
+alias ...='cd ../..;pwd'
+-------------------------------------------------------
+control + x Guardamos 
+
+Aplicamos siempre el cambios 
+source .bashcr
+
+probamos
+
+...
+
+nos debería d regresar ala ruta raíz
+/
+
+Como ya sabemos que ... nos devuelve a /
+podríamos combinar
+
+... | ls
+
+Nos listaría el contenido
+
+nvim .bashrc
+
+---------------------------------------------------
+# History Config
+HISTTIMEFORMAT="%F %T "
+HISTCONTROL=ignoredups
+HISTSIZE=2000
+HISTFILESIZE=2000
+
+
+# Aliases forma de escribir comandos que ejecuten otros comandos
+
+alias ..='cd ..;pwd'
+alias ...='cd ../..;pwd'
+
+-------------------------------------------------------
+https://www.facebook.com/share/v/1AwJucZ6va/
+

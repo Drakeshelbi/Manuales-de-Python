@@ -1,0 +1,204 @@
+Introducción a Linux
+
+Linux es un sistema operativo es decir un programa que se encarga de manejar los recursos de una computadora y administrar las aplicaciones que
+pero con algunas diferencias importantes.
+Linux es un sistema operativo de código abierto 
+
+Kali Linux es una distribución de Linux basada en Debian que se utiliza principalmente para pruebas de penetración y auditorias de seguridad. Esta distribución incluye una gran cantidad  de herramientas de seguridad y hacking que puede ser utilizadas para evaluar la seguridad y redes.
+
+Linux Shell es una interfaz de linea de comandos que permite a los usuarios interactuar con el sistema operativo.
+
+Algunos de los Shell más usados de Linux
+
+Shell		Nombre Conocido 			Descripción
+
+Bash 		Bourne-Again Shell(Bas)			Es el Shell predeterminado en la mayoría de las distribuciones de Linux. Es una versión mejorada del Shell Bourne original y es personalizable
+
+Zsh		Z Shell (Zsh)				Es un Shell de Unix avanzado que ofrece características avanzadas de administración de archivos como la corrección ortográfica de comandos
+
+Fish 		Friendly interactivo Shell		Es un Shell de unix amigable 
+
+En nuestro curso, Kali usa el Shell por defecto "zsh" así que el Promt del sistema lo vamos a representar asi: "$" o kali@kali
+
+Directorio Descripción
+
+/bin Contiene los archivos binarios esenciales del sistema, como los comandos básicos utilizados para el arranque y la operación del sistema
+
+/boot Contiene los archivos necesarios para el arranque del sistema, como el kernel y los archivos de configuración
+
+/dev Contiene los archivos de dispositivos para los dispositivos conectados al sistema
+
+/etc  Contiene los archivos de configuración del sistema para aplicaciones y servicios
+
+/home Contiene los directorios de inicio de los usuarios
+
+/lib Contiene las bibliotecas compartidas utilizadas por los programas del sistema
+
+/media Contiene los puntos de montaje para dispositivos extraíbles como unidades USB y discos duros externos.
+
+/mnt Contiene los puntos de montaje  para sistemas de archivos temporales
+
+/opt Contiene los paquetes de software adicionales que no están incluidos en la distribución de principal de Linux
+
+/proc Contiene información del sistema, como procesos en ejecución como y estadísticas del sistema
+
+/root  Contiene el directorio de inicio del usuario "root".
+
+/run Contiene archivos de sistema que deben de estar disponibles durante el arranque del sistema y se utiliza para la comunicación entre procesos
+
+/sbin Contiene los comandos que solo se pueden utilizar por el usuario "root"
+
+/srv Contiene los datos de servicio proporcionados por el sistema
+
+/tmp Contiene archivos temporales creados por el sistema y los usuarios
+
+/usr Contiene archivos y programas de usuario incluyendo aplicaciones y bibliotecas compartidas
+
+/var Contiene los archivos variables como archivos de registro y archivos de correos electrónicos
+
+
+sudo su
+Nos cambiamos  usuario root
+
+exit
+Te devuelve al usaurio Kali
+
+cat dpkg.log
+cat visualizar un archivo sin modificarlo
+
+dmesg
+Para rebisar si tenemos archivos con log si hay algún error al momento de instalar algo o insertar una USB
+
+uname -a
+Muestra la versión de tu Kali Linux EJEMPLO Linux Kali 6.1.0-kali5-amd64 #1
+
+cat /etc/hosts
+Para ver el nombre de la maquina
+
+hostname
+Como se llama tu computadora
+
+touch archivo.txt 
+Crear archivos sin abrir para editar
+
+ls 
+para ver los archivos o contenido de una carpeta
+
+ls -la [ll]
+muestra todo incluyendo archivos ocultos es lo mismo que ll es la abreviación para más rápido
+
+echo "$SHELL"
+Para ver el tipo de Shell que estas usando
+
+
+service networking restart
+Reiniciar el servicio de internet
+
+ping Google.com
+Comprobar si tenemos internet
+
+______________________________________________________________________________________________________________________________________________________________________________________________________________________________
+HERREAMINETAS ADICIONALES PARA INSTALAR
+______________________________________________________________________________________________________________________________________________________________________________________________________________________________
+
+Terminator: kali@kali:~$ sudo apt install terminator
+Git: kali@kali:~$ sudo apt install git
+Htop: kali@kali:~$ sudo apt install -y htop         --> Para monitorear la máquina en cuanto a recursos que se están usando
+
+
+
+______________________________________________________________________________________________________________________________________________________________________________________________________________________________
+COMANDOS DE ACTUALLIZACIÓN Y MANTENIMIIENTO DE KALI LINUX
+______________________________________________________________________________________________________________________________________________________________________________________________________________________________
+
+Es muy importante verificar actualizaciones y actualizar el sistema si están disponibles. La forma más fácil de hacerlo es mediante la terminal con una sola línea de código  
+
+ACTUALIZAR HERRAMIENTAS DE KALI ------>  sudo apt update && sudo apt upgrade -y
+
+ACTUALIZAR DISTRIBUCIÓN DE KALI: ----->  sudo apt update && sudo apt dist-upgrade -y
+
+ELIMINAR HERRAMIENTAS QUE YA NO SE USEN ---->  sudo apt autoremove
+
+
+
+
+
+
+______________________________________________________________________________________________________________________________________________________________________________________________________________________________
+Comandos de ayuda en Linux
+______________________________________________________________________________________________________________________________________________________________________________________________________________________________
+
+
+Los comandos de ayuda en Linux son herramientas que nos permiten obtener información sobre otros comandos servicios y herramientas del sistema operativo. Estos comandos son muy útiles para aquellos que están aprendiendo a usar Linux, ya que proporcionan información valiosa sobre el uso y la sintaxis de los comandos.
+
+
+• man  --> Muestra el manual de cualquier comando o herramienta en Linux   ---> ejemplo man ls
+• info ---> Muestra información sobre un comando o herramienta, pero a menudo proporciona información adicional en comparación con man   --->  ejemplo  info tar
+• help ---> Muchos comandos en Linux tienen una opción -help que muestra información de ayuda sobre el uso del comando ----> ejemplo   --> car --help
+•apropos --> Se utiliza para buscar comandos y herramientas en Linux que estén relacionados  con una palabra clave especifica    --> ejemplo apropos network
+• whatis ---> Muestra una breve descripción de lo que hace un comando o herramienta en Linux.       ---> ejemplo whatis ls
+• type  ---> Muestra información sobre un comando comando especifico, como su ubicación en el sistema de archivos o si es un comando interno o externo  ----> ejemplo type ls
+• alias --> Se utiliza para crear atajos para comandos o secuencias de comandos completas.  ---> ejemplo  alias ll='ls -alh'
+• history ---> Muestra una lista de los comandos que hemos introducido previamente en la terminal. También podemos utilizar la opción !n, donde n es el número de un comando especifico en la lista, para volver a ejecutar          ese comando ---ejemplo history
+• help --->  Proporciona información de ayuda sobre los comandos internos de la terminal de Linux.
+• -versión Muchos comandos en Linux tienen una opción -versión que muestra la versión del comando 
+
+
+
+______________________________________________________________________________________________________________________________________________________________________________________________________________________________
+Manejo de archivos en linux
+______________________________________________________________________________________________________________________________________________________________________________________________________________________________
+
+En Linux, los archivos se organizan en una estructura de árbol de directorios, donde cada archivo se encuentra en un directorio determinado. Para acceder y manipular archivos en Linux, se utilizan comandos de la terminal.
+
+
+ls   	lista los archivos en un directorio ejemplo --> ls 
+
+cd 	Cambia directorio actual ejemplo --> cd /home
+
+pwd 	Muestra la ruta del directorio actual ejemplo --> pwd
+
+mkdir 	Crea un nuevo directorio ejemplo --> mkdir Carpetanueva
+
+rm 	Elimina un archivo ejemplo --> rm myfile
+
+cp	Copia un archivo   ---> myfile mydir/
+
+mv	Mueve un archivo de un directorio a otro   mv myfile mydir/
+
+touch	Crea un nuevo archivo   touch newfile
+
+
+rm -rf delete forzar borrar un directorio forzado
+rm -rf  Borras todo el sistema operativo
+
+wc -l ipv4_merge_sni.txt  Cuentes cuantas líneas hay 
+
+cat ipv4_merge_sni.txt |grep -w "dian" Buscaría todo lo que diga dia
+
+cat ipv4_merge_sni.txt |grep -w "dian" Buscaría todo lo que diga dia
+
+
+grep --help permite buscar patrones como palabras con expresiones regulares
+Supongamos que tenemos 3 archivos Uber.txt uber.txt UBER.txt En Linux son completamente diferentes de cada uno 
+ls 1grep -w uber 	--> Solo mostraría uno 
+ls |grep -w uber -i ---> Aquí indicamos que busque todos sin importar minúsculas o mayúsculas
+
+nano uber.txt   --> Es un editor de texto puedes escribir [Ejmplo esto escribis] Para guardar es con control + X 
+vi uber.txt  --> Es otro editor de texto esc + .. + q
+gedit a.txt --> Editor de texto
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

@@ -1,0 +1,66 @@
+Seguridad informática
+Objetivos del tópico:
+Introducción a la seguridad informática
+
+La seguridad como Profesión
+
+Esta es una profesión para la cual precisamos estudiar una gran cantidad de material y tener en consideración varios estándares y metodologías.
+
+Nuestro trabajo en una organización es ayudarla a alcanzar medidas de seguridad adecuadas para evitar pérdida de datos, robo de información y fraudes.
+
+
+Estudios y certificaciones
+Debemos considerar el cargo profesional al que apuntamos debiso a que en ciertas organizaciones, es imprescendible tener un título para obtener trabajo. Dependdiendo la situación podemos opter por obtener certificaciones que acrediten nuestros conocimientos, ya que en el mundo de la tecnología se reconoce más las certificaciones que los grados.
+
+Algunas certificaciones son:
+• CISSP
+• Security+
+• CISA
+• CISM
+• CEH
+
+Metodologías de trabajo
+
+Defensa en Profundidad
+
+Es una táctica que utiliza varias capas en la que cada una provee un nivel de protección adicional a las demás.
+Su objetivo es proteger un mismo activo.
+
+
+
+El paradigma de proteger, detectar y reaccionar significa que demás de incorporar mecanismos, tenemos que estar preparados para recibir ataques e implementar métodos de detección.
+
+Se debe balancear el foco de las contramedidas en los tres elementos primarios en una Organización: Personas, Tecnologías y operaciones.
+
+
+
+Datos
+Aplicaciones
+Hosts
+Red
+Perímetro
+Seguridad Física
+Políticas y Procedimientos
+Capacitación
+
+
+El enfoque en capas nos  permitirá organizar mejor los controles que implementamos y aumentar la seguridad a nuestra organización.
+
+
+CALVES EN LA SEGURIDAD INFORMÁTICA
+
+La seguridad en las empresas
+
+
+Metodología de Tabajo
+
+El principio de Keep It Simple & Secure
+Es una implementación sencilla. La idea detrás de esto corresponde a la certeza de que las cosas simples tienen mejor aceptación y son más fáciles de entender, como también de mantener, lo cual es muy importante si se habla de soluciones de seguridad.
+
+
+
+
+Muchas herramientas buscan mostrar de forma simple y gráfica el estado de la seguridad. Esto permite entender rápidamente cual es la situación actual, para luego enfocarse en los detalles
+
+
+

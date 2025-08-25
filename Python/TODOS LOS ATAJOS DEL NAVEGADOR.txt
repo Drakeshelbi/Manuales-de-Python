@@ -1,0 +1,77 @@
+TODOS LOS ATAJOS DEL NAVEGADOR
+
+Atajos de teclado esenciales para Microsoft Edge
+
+ 🗂 Gestión de pestañas y ventanas
+- Ctrl + T: Abrir nueva pestaña  
+- Ctrl + W: Cerrar pestaña actual  
+- Ctrl + Shift + T: Reabrir la última pestaña cerrada  
+- Ctrl + N: Abrir nueva ventana  
+- Ctrl + Shift + N: Abrir ventana InPrivate  
+- Ctrl + Tab / Ctrl + Shift + Tab: Cambiar entre pestañas  
+- Ctrl + 1 a 8: Ir a una pestaña específica  
+- Ctrl + 9: Ir a la última pestaña  
+
+ 🔍 Navegación y búsqueda
+- Ctrl + L / Alt + D: Ir a la barra de direcciones  
+- Ctrl + Enter: Añadir “www.” y “.com” automáticamente  
+- Ctrl + F: Buscar en la página  
+- Ctrl + G / Ctrl + Shift + G: Ir al siguiente/anterior resultado  
+
+ 📁 Historial, favoritos y descargas
+- Ctrl + H: Abrir historial  
+- Ctrl + J: Abrir descargas  
+- Ctrl + D: Guardar página como favorita  
+- Ctrl + Shift + D: Guardar todas las pestañas como favoritos  
+- Ctrl + Shift + B: Mostrar/ocultar barra de favoritos  
+
+ 🧰 Herramientas y funciones avanzadas
+- Ctrl + Shift + I / F12: Abrir herramientas de desarrollo  
+- Ctrl + Shift + Delete: Borrar datos de navegación  
+- F11: Activar/desactivar pantalla completa  
+- Ctrl + P: Imprimir página  
+- Ctrl + S: Guardar página  
+- Ctrl + R / Shift + F5: Recargar página (normal / sin caché)  
+
+ 📄 Atajos para archivos PDF
+- Ctrl + \\: Ajustar PDF a página o ancho  
+- Ctrl + [ / ]: Girar PDF 90°  
+
+Si quieres ver la lista completa y oficial, puedes consultarla en el [sitio de soporte de Microsoft Edge](https://support.microsoft.com/es-es/microsoft-edge/m%C3%A9todos-abreviados-de-teclado-en-microsoft-edge-50d3edab-30d9-c7e4-21ce-37fe2713cfad) o explorar esta guía de [Xataka con 87 atajos útiles](https://www.xataka.com/basics/87-atajos-teclado-microsoft-edge-para-multiplicar-tu-productividad).
+
+
+
+Atajos de teclado útiles para el Explorador de archivos de Windows
+
+ 🧭 Navegación básica
+- Windows + E: Abrir el Explorador de archivos  
+- Alt + Flecha izquierda / derecha: Ir a la carpeta anterior / siguiente  
+- Alt + Flecha arriba: Subir un nivel en la jerarquía de carpetas  
+- Ctrl + N: Abrir una nueva ventana del Explorador  
+- Ctrl + W: Cerrar la ventana actual  
+- F11: Activar/desactivar pantalla completa  
+
+ 📂 Gestión de archivos y carpetas
+- Ctrl + Shift + N: Crear nueva carpeta  
+- F2: Renombrar archivo o carpeta seleccionada  
+- Ctrl + C / Ctrl + X / Ctrl + V: Copiar / Cortar / Pegar  
+- Ctrl + Z / Ctrl + Y: Deshacer / Rehacer acción  
+- Suprimir / Shift + Suprimir: Eliminar (normal / permanente)  
+- Ctrl + A: Seleccionar todos los elementos  
+- Shift + Flechas: Selección continua  
+- Ctrl + clic / espacio: Selección múltiple  
+
+ 🔍 Búsqueda y vista
+- Ctrl + F / Ctrl + E: Ir al cuadro de búsqueda  
+- Alt + D: Seleccionar la barra de direcciones  
+- Ctrl + rueda del ratón: Cambiar tamaño de iconos  
+- Alt + P: Mostrar panel de vista previa  
+- Alt + Shift + P: Mostrar panel de detalles  
+
+ 🧭 Navegación por árbol de carpetas
+- Ctrl + Shift + E: Expandir todas las carpetas en el panel izquierdo  
+- Bloq Num + asterisco (*): Expandir todas las subcarpetas  
+- Bloq Num + más (+): Expandir carpeta seleccionada  
+- Bloq Num + menos (-): Contraer carpeta seleccionada  
+
+Si quieres una hoja personalizada con los que más usas, puedo ayudarte a armarla. ¿Te gustaría que la hiciera tipo referencia rápida para imprimir o tener a la mano? 🖨️📌

@@ -1,0 +1,54 @@
+CMD Para programar Python
+Usa el comando  echo o type nul > Para crearllo:
+
+echo # código inicial de Python > analisis_completo.py
+
+o
+
+type nul > analisis_completo.py
+
+Editar el archivo 
+
+
+Abre el archivo con Notepad:
+Notepad analisis_completo.py
+
+O usa VS Code
+CODE análisis_completo.py
+
+Para ejecutar es.
+Python análisis_completo.py
+
+py analsis_completo.py
+
+
+
+CREA UNA NUEVA CARPETA
+
+mkdir MiNuevaCarpeta
+
+
+Si buscas un directorio especial es con
+cd C:\Users\TuUsaurio\Desktop
+mkdir ProyectoSQL
+
+
+
+
+
+
+MOVER UN ARHCHIVO A OTRA CARPETA
+
+
+move analisis_competo.py C:\Users\TuUsuario\Desktop\ProyectoSQL
+
+
+TAMBIEN PUEDES MOVER VARIOS ARCHIVOS AL MISMO TIEMPO USANDO COMODINES
+
+move *.csv C:\Users\TuUsuario\Desktop\Datos
+
+Esto moverá todos los archivos .CSV a la carpeta de datos.
+
+
+
+

@@ -1,0 +1,601 @@
+{=DESREF($A$1;0;0CONTARA($A:$A);CONTARA($1:$1))}
+
+
+{}
+
+=DESREF('Rango Dinámico'!$C$3,0,0CONTARA($C:$C))
+
+Funcione Izquierda O Lefht
+
+# CURSO COMPLETO DE EXCEL: DE CERO A AVANZADO
+
+## ÍNDICE DEL CURSO
+
+### MÓDULO 1: FUNDAMENTOS BÁSICOS
+### MÓDULO 2: FÓRMULAS BÁSICAS
+### MÓDULO 3: FUNCIONES INTERMEDIAS
+### MÓDULO 4: FUNCIONES AVANZADAS
+### MÓDULO 5: ANÁLISIS DE DATOS
+### MÓDULO 6: MACROS Y VBA
+### MÓDULO 7: PROYECTOS PRÁCTICOS
+
+---
+
+ MÓDULO 1: FUNDAMENTOS BÁSICOS
+
+1.1 Introducción a Excel
+- ¿Qué es Excel?: Hoja de cálculo para organizar, analizar y visualizar datos
+- Interfaz de Excel:
+  - Cinta de opciones (Ribbon)
+  - Barra de fórmulas
+  - Celdas, filas y columnas
+  - Hojas de trabajo
+
+ 1.2 Navegación Básica
+- Selección de celdas: Click simple, arrastrar, Ctrl+Click
+- Rangos: A1:C10, selecciones múltiples
+- Atajos de teclado esenciales:
+  - Ctrl+C (copiar), Ctrl+V (pegar), Ctrl+Z (deshacer)
+  - Ctrl+Flecha (moverse al final de datos)
+  - F2 (editar celda)
+
+ 1.3 Introducción de Datos
+- Tipos de datos: Texto, números, fechas, fórmulas
+- Formato automático: Excel reconoce patrones
+- Validación de datos: Restringir entradas
+
+ 1.4 Formato Básico
+- Formato de celdas: Números, moneda, porcentajes, fechas
+- Formato condicional básico: Resaltar celdas según criterios
+- Estilos de celda: Aplicar formatos predefinidos
+
+---
+
+ MÓDULO 2: FÓRMULAS BÁSICAS
+
+ 2.1 Conceptos Fundamentales
+- Sintaxis: Todas las fórmulas empiezan con =
+- Referencias: A1, $A$1 (absoluta), $A1 (mixta)
+- Operadores: +, -, *, /, ^, &
+
+ 2.2 Fórmulas Aritméticas Básicas
+```excel
+=A1+B1          # Suma
+=A1-B1          # Resta
+=A1*B1          # Multiplicación
+=A1/B1          # División
+=A1^B1          # Potencia
+```
+
+### 2.3 Funciones Básicas Esenciales
+
+#### SUMA y variantes
+```excel
+=SUMA(A1:A10)           # Suma un rango
+=SUMA(A1,C1,E1)         # Suma celdas específicas
+=SUMAR.SI(A1:A10,">5")  # Suma con condición
+```
+
+#### PROMEDIO
+```excel
+=PROMEDIO(A1:A10)       # Promedio simple
+=PROMEDIO.SI(A1:A10,">0") # Promedio con condición
+```
+
+#### CONTAR
+```excel
+=CONTAR(A1:A10)         # Cuenta números
+=CONTARA(A1:A10)        # Cuenta celdas no vacías
+=CONTAR.SI(A1:A10,">5") # Cuenta con condición
+```
+
+#### MAX y MIN
+```excel
+=MAX(A1:A10)            # Valor máximo
+=MIN(A1:A10)            # Valor mínimo
+```
+
+### 2.4 Ejercicios Prácticos Módulo 2
+1. Crear una tabla de gastos mensuales con totales
+2. Calcular promedios de calificaciones
+3. Contar productos por categoría
+
+---
+
+## MÓDULO 3: FUNCIONES INTERMEDIAS
+
+### 3.1 Funciones de Texto
+
+#### Manipulación de texto
+```excel
+=CONCATENAR(A1,B1)      # Unir texto (también usar &)
+=IZQUIERDA(A1,3)        # Primeros 3 caracteres
+=DERECHA(A1,3)          # Últimos 3 caracteres
+=EXTRAE(A1,2,3)         # 3 caracteres desde posición 2
+=LARGO(A1)              # Longitud del texto
+=MAYUSC(A1)             # Convertir a mayúsculas
+=MINUSC(A1)             # Convertir a minúsculas
+=NOMPROPIO(A1)          # Primera letra mayúscula
+```
+
+#### Búsqueda en texto
+```excel
+=ENCONTRAR("a",A1)      # Posición de "a" (sensible)
+=HALLAR("a",A1)         # Posición de "a" (no sensible)
+=SUSTITUIR(A1,"a","b")  # Reemplazar "a" por "b"
+```
+
+### 3.2 Funciones de Fecha y Hora
+
+#### Fechas básicas
+```excel
+=HOY()                  # Fecha actual
+=AHORA()                # Fecha y hora actual
+=AÑO(A1)                # Extraer año
+=MES(A1)                # Extraer mes
+=DIA(A1)                # Extraer día
+=FECHA(2024,12,25)      # Crear fecha específica
+```
+
+#### Cálculos con fechas
+```excel
+=DIAS(B1,A1)            # Diferencia en días
+=DIASEM(A1)             # Día de la semana (número)
+=FECHA.MES(A1,3)        # Agregar 3 meses
+```
+
+### 3.3 Funciones Lógicas
+
+#### IF (SI) - La más importante
+```excel
+=SI(A1>10,"Alto","Bajo")        # IF simple
+=SI(A1>10,"Alto",SI(A1>5,"Medio","Bajo"))  # IF anidado
+```
+
+#### Funciones lógicas combinadas
+```excel
+=Y(A1>5,B1<10)          # AND - ambas condiciones
+=O(A1>10,B1>10)         # OR - cualquier condición
+=NO(A1>5)               # NOT - condición contraria
+```
+
+### 3.4 Funciones de Búsqueda Básicas
+
+#### BUSCARV (VLOOKUP)
+```excel
+=BUSCARV(A1,Tabla1,2,FALSO)    # Búsqueda exacta
+=BUSCARV(A1,Tabla1,2,VERDADERO) # Búsqueda aproximada
+```
+
+#### BUSCARH (HLOOKUP)
+```excel
+=BUSCARH(A1,Tabla1,2,FALSO)    # Búsqueda horizontal
+```
+
+### 3.5 Ejercicios Prácticos Módulo 3
+1. Sistema de calificaciones con IF anidados
+2. Calculadora de edad usando fechas
+3. Base de datos de empleados con BUSCARV
+
+---
+
+## MÓDULO 4: FUNCIONES AVANZADAS
+
+### 4.1 Funciones de Búsqueda Avanzadas
+
+#### INDICE y COINCIDIR
+```excel
+=INDICE(B1:B10,COINCIDIR(A1,A1:A10,0))  # Más flexible que BUSCARV
+=COINCIDIR(A1,B1:B10,0)                  # Posición exacta
+=COINCIDIR(A1,B1:B10,1)                  # Menor o igual
+=COINCIDIR(A1,B1:B10,-1)                 # Mayor o igual
+```
+
+#### XLOOKUP (Excel 365)
+```excel
+=BUSCARX(A1,Rango_busqueda,Rango_resultado) # Reemplazo moderno de BUSCARV
+```
+
+### 4.2 Funciones Estadísticas Avanzadas
+
+#### Percentiles y cuartiles
+```excel
+=PERCENTIL(A1:A100,0.95)       # Percentil 95
+=CUARTIL(A1:A100,1)            # Primer cuartil
+=MEDIANA(A1:A100)              # Valor medio
+=MODA(A1:A100)                 # Valor más frecuente
+```
+
+#### Desviación y varianza
+```excel
+=DESVEST(A1:A100)              # Desviación estándar
+=VAR(A1:A100)                  # Varianza
+```
+
+### 4.3 Funciones Matemáticas Avanzadas
+
+#### Redondeo
+```excel
+=REDONDEAR(A1,2)               # 2 decimales
+=REDONDEAR.MAS(A1,0)           # Redondear hacia arriba
+=REDONDEAR.MENOS(A1,0)         # Redondear hacia abajo
+=TRUNCAR(A1,2)                 # Truncar sin redondear
+```
+
+#### Funciones trigonométricas
+```excel
+=SENO(A1)                      # Seno
+=COSENO(A1)                    # Coseno
+=TAN(A1)                       # Tangente
+=PI()                          # Valor de π
+```
+
+### 4.4 Funciones de Base de Datos
+
+#### Funciones BD
+```excel
+=BDSUMA(Base_datos,Campo,Criterios)        # Suma con criterios
+=BDPROMEDIO(Base_datos,Campo,Criterios)    # Promedio con criterios
+=BDCONTAR(Base_datos,Campo,Criterios)      # Contar con criterios
+```
+
+### 4.5 Funciones de Matriz (Arrays)
+
+#### Funciones tradicionales
+```excel
+=TRANSPONER(A1:C3)             # Transponer matriz
+=MMULT(A1:B2,C1:D2)           # Multiplicación de matrices
+```
+
+#### Funciones dinámicas (Excel 365)
+```excel
+=FILTRAR(A1:C100,B1:B100>50)  # Filtrar datos
+=ORDENAR(A1:C100,2,-1)        # Ordenar por columna 2 desc
+=UNICOS(A1:A100)               # Valores únicos
+```
+
+---
+
+## MÓDULO 5: ANÁLISIS DE DATOS
+
+### 5.1 Tablas Dinámicas
+- **Crear tabla dinámica**: Insertar > Tabla dinámica
+- **Campos**: Filas, columnas, valores, filtros
+- **Configuración avanzada**: Agrupación, campos calculados
+- **Gráficos dinámicos**: Visualización de tablas dinámicas
+
+### 5.2 Herramientas de Datos
+- **Ordenar y filtrar**: Criterios múltiples
+- **Quitar duplicados**: Limpiar datos
+- **Texto en columnas**: Separar datos
+- **Consolidar**: Combinar datos de múltiples fuentes
+
+### 5.3 Análisis Y Si
+- **Buscar objetivo**: Encontrar valor necesario
+- **Tabla de datos**: Análisis de sensibilidad
+- **Escenarios**: Comparar diferentes situaciones
+- **Solver**: Optimización con restricciones
+
+### 5.4 Formato Condicional Avanzado
+```excel
+# Fórmulas personalizadas para formato condicional
+=Y($B2>PROMEDIO($B:$B),$C2>PROMEDIO($C:$C))
+=RESTO(FILA(),2)=0                          # Filas alternas
+=$A2=MAX($A:$A)                             # Valor máximo
+```
+
+---
+
+## MÓDULO 6: MACROS Y VBA
+
+### 6.1 Introducción a Macros
+- **¿Qué son las macros?**: Automatizar tareas repetitivas
+- **Seguridad**: Habilitar macros, configuración de seguridad
+- **Grabador de macros**: Crear macros sin programación
+
+### 6.2 Grabación de Macros
+1. **Pestaña Desarrollador** > Grabar macro
+2. **Realizar acciones** a automatizar
+3. **Detener grabación**
+4. **Ejecutar macro**: Alt+F8 o botón
+
+### 6.3 Introducción a VBA
+
+#### Estructura básica
+```vba
+Sub MiPrimerMacro()
+    ' Esto es un comentario
+    Range("A1").Value = "Hola Mundo"
+    Range("A1").Font.Bold = True
+End Sub
+```
+
+#### Variables y tipos de datos
+```vba
+Sub VariablesBasicas()
+    Dim nombre As String
+    Dim edad As Integer
+    Dim salario As Double
+    Dim fechaNac As Date
+    
+    nombre = "Juan"
+    edad = 25
+    salario = 50000.5
+    fechaNac = #1/1/1998#
+End Sub
+```
+
+### 6.4 Programación VBA Básica
+
+#### Estructuras de control
+```vba
+Sub EstructurasControl()
+    Dim i As Integer
+    
+    ' Bucle For
+    For i = 1 To 10
+        Cells(i, 1).Value = i
+    Next i
+    
+    ' Condicional If
+    If Range("A1").Value > 10 Then
+        MsgBox "Mayor que 10"
+    Else
+        MsgBox "Menor o igual a 10"
+    End If
+    
+    ' Bucle While
+    i = 1
+    While i <= 5
+        Cells(i, 2).Value = i * 2
+        i = i + 1
+    Wend
+End Sub
+```
+
+#### Trabajar con rangos
+```vba
+Sub TrabajarConRangos()
+    ' Seleccionar rango
+    Range("A1:C3").Select
+    
+    ' Escribir en rango
+    Range("A1:A5").Value = 10
+    
+    ' Copiar y pegar
+    Range("A1:A5").Copy
+    Range("B1").PasteSpecial xlPasteValues
+    
+    ' Formato
+    Range("A1:A5").Font.Color = RGB(255, 0, 0)
+    Range("A1:A5").Interior.Color = RGB(255, 255, 0)
+End Sub
+```
+
+### 6.5 Macros Avanzadas
+
+#### Eventos automáticos
+```vba
+' En el módulo de la hoja
+Private Sub Worksheet_Change(ByVal Target As Range)
+    If Target.Address = "$A$1" Then
+        MsgBox "Has cambiado A1"
+    End If
+End Sub
+
+' En ThisWorkbook
+Private Sub Workbook_Open()
+    MsgBox "Bienvenido al archivo"
+End Sub
+```
+
+#### Funciones personalizadas
+```vba
+Function CalcularIVA(monto As Double, porcentaje As Double) As Double
+    CalcularIVA = monto * (porcentaje / 100)
+End Function
+
+' Usar en Excel: =CalcularIVA(100,21)
+```
+
+#### Interacción con usuario
+```vba
+Sub InteraccionUsuario()
+    Dim respuesta As String
+    Dim numero As Integer
+    
+    ' InputBox
+    respuesta = InputBox("Ingresa tu nombre:")
+    Range("A1").Value = "Hola " & respuesta
+    
+    ' MsgBox con opciones
+    numero = MsgBox("¿Continuar?", vbYesNo + vbQuestion, "Confirmar")
+    If numero = vbYes Then
+        MsgBox "Continuando..."
+    End If
+End Sub
+```
+
+---
+
+## MÓDULO 7: PROYECTOS PRÁCTICOS
+
+### 7.1 Proyecto: Sistema de Facturación
+**Objetivo**: Crear sistema completo de facturación
+
+**Componentes**:
+- Base de datos productos (BUSCARV)
+- Cálculo automático de totales
+- Formato profesional
+- Macro para generar nueva factura
+
+### 7.2 Proyecto: Dashboard de Ventas
+**Objetivo**: Panel de control interactivo
+
+**Componentes**:
+- Importar datos externos
+- Tablas dinámicas
+- Gráficos dinámicos
+- Segmentadores
+- Formato condicional
+
+### 7.3 Proyecto: Calculadora de Préstamos
+**Objetivo**: Sistema financiero completo
+
+**Componentes**:
+```excel
+=PAGO(tasa/12,plazo*12,-monto)     # Cuota mensual
+=PAGOINT(tasa/12,periodo,plazo*12,-monto)  # Interés del período
+=PAGOPRIN(tasa/12,periodo,plazo*12,-monto) # Capital del período
+```
+
+### 7.4 Proyecto: Control de Inventario
+**Objetivo**: Sistema de gestión de stock
+
+**Componentes**:
+- Entrada y salida de productos
+- Alertas de stock mínimo
+- Reportes automáticos
+- Macros para movimientos
+
+---
+
+## FÓRMULAS DE REFERENCIA RÁPIDA
+
+### Matemáticas y Estadísticas
+```excel
+=SUMA(rango)                    =PRODUCTO(rango)
+=PROMEDIO(rango)                =MEDIANA(rango)
+=MAX(rango)                     =MIN(rango)
+=CONTAR(rango)                  =CONTARA(rango)
+=DESVEST(rango)                 =VAR(rango)
+=ALEATORIO()                    =ALEATORIO.ENTRE(1,100)
+=ABS(número)                    =SIGNO(número)
+=REDONDEAR(número,decimales)    =TRUNCAR(número,decimales)
+```
+
+### Texto
+```excel
+=CONCATENAR(texto1,texto2)      =IZQUIERDA(texto,num_car)
+=DERECHA(texto,num_car)         =EXTRAE(texto,inicio,num_car)
+=LARGO(texto)                   =ESPACIOS(texto)
+=MAYUSC(texto)                  =MINUSC(texto)
+=NOMPROPIO(texto)               =SUSTITUIR(texto_orig,texto_ant,texto_nuevo)
+=ENCONTRAR(texto_buscar,texto)  =REEMPLAZAR(texto_orig,num_inicial,num_car,texto_nuevo)
+```
+
+### Fechas
+```excel
+=HOY()                          =AHORA()
+=FECHA(año,mes,día)             =HORA(hora,minuto,segundo)
+=AÑO(fecha)                     =MES(fecha)
+=DIA(fecha)                     =DIASEM(fecha)
+=DIAS(fecha_final,fecha_inicial) =FECHA.MES(fecha,meses)
+=SIFECHA(fecha_inicial,fecha_final,unidad)
+```
+
+### Lógicas
+```excel
+=SI(condición,verdadero,falso)  =Y(condición1,condición2)
+=O(condición1,condición2)       =NO(condición)
+=SIERROR(valor,valor_si_error)  =SIVACIO(valor,valor_si_vacío)
+```
+
+### Búsqueda
+```excel
+=BUSCARV(valor,tabla,columna,ordenado)
+=BUSCARH(valor,tabla,fila,ordenado)
+=INDICE(matriz,fila,columna)    =COINCIDIR(valor,matriz,tipo)
+=BUSCAR(valor,vector_busqueda,vector_resultado)
+```
+
+### Financieras
+```excel
+=PAGO(tasa,nper,va)            =VF(tasa,nper,pago,va)
+=VA(tasa,nper,pago,vf)         =TASA(nper,pago,va,vf)
+=NPER(tasa,pago,va,vf)         =VPN(tasa,valor1,valor2,...)
+=TIR(valores)                   =TIRM(valores,tasa_financiación,tasa_reinversión)
+```
+
+---
+
+## ATAJOS DE TECLADO ESENCIALES
+
+### Navegación
+- **Ctrl + Inicio**: Ir a A1
+- **Ctrl + Fin**: Ir a última celda con datos
+- **Ctrl + Flecha**: Moverse al borde de datos
+- **Ctrl + G**: Ir a celda específica
+
+### Selección
+- **Ctrl + Shift + Fin**: Seleccionar hasta última celda
+- **Ctrl + Shift + Flecha**: Seleccionar hasta borde
+- **Ctrl + Espacio**: Seleccionar columna completa
+- **Shift + Espacio**: Seleccionar fila completa
+
+### Edición
+- **F2**: Editar celda
+- **Ctrl + D**: Rellenar hacia abajo
+- **Ctrl + R**: Rellenar hacia la derecha
+- **Ctrl + ;**: Insertar fecha actual
+- **Ctrl + Shift + ;**: Insertar hora actual
+
+### Formato
+- **Ctrl + 1**: Formato de celdas
+- **Ctrl + B**: Negrita
+- **Ctrl + I**: Cursiva
+- **Ctrl + U**: Subrayado
+- **Ctrl + 5**: Tachado
+
+---
+
+## CONSEJOS PARA EL ÉXITO
+
+### Buenas Prácticas
+1. **Documenta tus fórmulas**: Use comentarios y nombres descriptivos
+2. **Usa referencias absolutas** cuando sea necesario ($A$1)
+3. **Valida tus datos**: Evita errores de entrada
+4. **Crea copias de seguridad** antes de hacer cambios importantes
+5. **Organiza tus hojas**: Usa nombres descriptivos y colores
+
+### Depuración de Errores
+- **#DIV/0!**: División por cero
+- **#VALOR!**: Tipo de dato incorrecto
+- **#REF!**: Referencia inválida
+- **#N/A**: Valor no disponible
+- **#¡NOMBRE?**: Función no reconocida
+
+### Optimización
+1. **Evita fórmulas volátiles** (HOY, ALEATORIO) en exceso
+2. **Usa tablas estructuradas** para mejor rendimiento
+3. **Minimiza fórmulas array** complejas
+4. **Considera Power Query** para grandes volúmenes de datos
+
+---
+
+## RECURSOS ADICIONALES
+
+### Para Practicar
+- Descarga datos de muestra de sitios gubernamentales
+- Crea proyectos personales (presupuesto familiar, seguimiento ejercicio)
+- Participa en foros de Excel y comunidades online
+
+### Actualizaciones Continuas
+- Excel se actualiza constantemente
+- Nuevas funciones en Excel 365
+- Mantente actualizado con blogs especializados
+
+### Certificaciones
+- Microsoft Office Specialist (MOS)
+- Microsoft Office Expert
+- Cursos online especializados
+
+---
+
+## CONCLUSIÓN
+
+Este curso te ha llevado desde los conceptos más básicos hasta las técnicas más avanzadas de Excel. La clave del éxito está en la práctica constante y la aplicación de estos conocimientos a situaciones reales.
+
+**Recuerda**: Excel es una herramienta poderosa que puede ahorrarte horas de trabajo manual. Dominar estas habilidades te hará más eficiente y valioso en cualquier entorno profesional.
+
+¡Felicitaciones por completar el curso! Ahora tienes todas las herramientas necesarias para convertirte en un experto en Excel.

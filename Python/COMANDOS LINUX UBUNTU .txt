@@ -1,0 +1,72 @@
+COMANDOS LINUX UBUNTU 
+
+Para navegar en nuestro escritorio 
+cd /mnt/c/Users/Imagen/Desktop/IntroduccionDj
+
+Para activar mi entrono virtual 
+source env/bin/actívate       esta es una froma 
+
+venv\Scripts\actívate     asi también se puede
+
+
+
+para actualizar pip 
+python -m pip install --upgrade pip
+
+
+
+Instalar distutils
+python -m ensurepip
+
+Para correr mi servidor se escribe en la terminla 
+Python manage.py runserver
+
+
+ESTO EN WIINDOWS 
+
+1.Crear tu entorno Virtual
+- 'python -m venv venv'
+'venv\Scripts\actívate'   - PARA ACTIVAR MI ENTORNO VIRTUAL EN WINDOWS
+
+2. virtualenv -p python3 env
+
+activar el entorno virtual también asi
+
+.env\Scripts\activate
+
+[]
+
+USUARIO: INTER344
+Contraseña: LUZJDD43A
+
+
+Correos de INTERCARTON
+CORREO: oscar@intercarton.com.mx
+Contraseña: GDuHg5wPz
+
+CORREO: jose.manueldioniciozepeda@intercarton.com.mx
+Contraseña: Bac35983
+
+
+
+netsh wlan show profile name="NombredelaRed" key=clear
+
+Ves la contraseña de internet en donde estes conectado
+
+
+
+SRV1
+Jdrake%_*H4CKER-N0NTR3
+
+SRV2
+Jdrake%_*H4CKER-N0NTR3
+
+
+
+Oracle SYS
+Jose2804
+
+
+USER: FeriaEmpleo
+josemanueldioniciozepeda@gmail.com
+JDRAKE2803DR

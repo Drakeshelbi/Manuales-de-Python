@@ -1,0 +1,469 @@
+Linux Debian
+
+shh debian@192.169.145.23
+
+COMANDOS BÁSICOS DE Linux
+
+df -h  --->Muestra configuración de mis unidades de almacenamiento
+who ---> Usuario actual del sistema
+date --> Fecha
+ping www.google.com
+cntrl + c detiene procesoso
+ls lista contenido de 
+cd Documentos
+mkadir Prueba Prueba2
+ls 
+Prueba 'Prueba2'
+cd .. regresas atrás
+clear --> Limpiamos la Shell
+su - Entrar como root
+contraseña: tu pasword
+
+free -m Memoria Disponible de nuestro sistema
+top   Procesos activos del sistema y servicios
+htop Si no lo tienes debes de instalarlo primero vemos si esta disponible con: 
+
+apt search htop
+si aparecen lo instalamos
+
+apt install htop
+
+htop miramos todos los procesos de nuestro sistema operativo
+
+EDITORES DE TEXTO EN LINUX PARA EDITAR SCRIPTS
+
+• Vim
+• atom
+• Nano
+• gedit
+
+ TIPOS DE USUARIOS EN LINUX
+
+Existen 3 tipos ROOT o Administrador
+Usuarios normales o de trabajo 
+Usuarios especiales del sistema
+
+ROOT: Dispone de privilegios totales
+Su directorio HOME es /root
+
+Directorios en Linux
+/home/usuario/carpeta
+
+pwd --DONDENOS ENCONTRAMOS
+/home/user001
+
+
+ls -l
+
+cd /home/curso
+cd /tmp/dir1
+cd /
+
+cd curso va directo sin busacr
+
+cd /tmp
+ls
+cd /home
+cd ..
+man --MANUL O DOCUMENTACIÓN
+man pwd    EJEMPLO DE COMO USARLO
+q para salir de man 
+man man secciones en las que esa dividido el manual
+
+ls -alh Forma de lista
+ls -l  ORDEN ALFABETICO
+ls -lr ORDEN ALFABETICA Descendente
+ls -ls ORGANIZA POR TAMAÑO
+ls -lsh ORDEN ALFABETICO y tamaño
+
+ls -l /tmp  QUE ME LISTE EL DIRECTORIO
+ls -lt ordena por fecha de creación
+ls- ltr del mas viejo al mas nuevo archivo
+
+
+METACHARACTER(S)
+
+cd /usr/bin
+ls
+
+ls b* LE ESTOY DICIENDO QUE ME MUESTRE TODOS LOS FICHEROS QUE EMPEZEN POR b
+
+lS B es difente a B
+ls *ma* Todos los que conteganma en alguna parte
+ls *m*k*  Todos los ficheros que tengan una m y una k 
+ls g? solo los que empiezen con g
+ls g?? todso los que tengan g y dos caracteres mas
+ls ?p  Todos los que empiezan con cualquier letra pero terminan en p
+ls ?pg Todos los que tengan pg
+ls [af]* Todo lo que empieza por a o f
+ls [afg]* Igual todos lo que contenga a f o g
+ls *[tb] todo lo que termine en t o b
+ls g*[0-9] Todo lo que empiese con g todo lo que termine con 0 o 9
+ls g*[0-3] todo lo que empieze con g y contenga un 0 o 3
+cd /dev
+ls -l
+
+file Descargas  DICE EL TIPO DE ELEMNTO QUE ES
+cd /usr/bin
+
+mkdir Imagenes
+pwd
+
+mkdir /home/user001/carpeta02
+mkdir -v dir3 CREAMOS UN DIRECTORIO
+mkdir -p dir4/prueba  CREAMOS UN DIRECTORIO Y DENTRO DE EL UN UNA CARPETA
+touch f1 CREA UN FICHERI VASIO
+echo hola IMPRIME LAS PALABRAS
+echo prueba > f1.txt   Crea si o si existe coloca  la palabra prueba en f1.txt
+Cat f1.txt  Leemos el archivo
+echo esto es una prueba > fi.txt Sustituye el texto por esto
+cp f1.txt f2.txt COPIAR EL ARCHIVO FF1 EN UN NUEVO ARCHIVO LLAMDO F2
+ls-l veremos que se creo dentro del amisma ubicación
+
+cp f1.txt /tmp/f2.txt Copia en tmp el archivo f1 como f2.txt
+ls /tmp/f2.txt   COMPROBAR 
+
+
+
+ls /tmp/f*  LISTA TODOS LOS DIRECTORIOS DE tmp QUE COMIENZEN f
+/tmp/f2.txt esto aparecería
+
+ls -l /tmp/f*
+
+cp /tmp/f2.txt f3.txt  Copia f2.txt a f3.txt en donde me estoy
+
+ls -l Para listar si si se encuentra
+
+cp -i f1.txt f3.txt SUSTITUYE Pero te va apreguntar si si o no i
+
+cp f*.txt /tmp COPIA TODOS LOS ARCHIVOS f a directorio tmp
+
+ls -l /tmp/f* MUESTRAME TODOS LOS QUE ESTEN Y EMPIESEN CON f
+
+cp dir3 dir6  NO SE PUEDEN COPIAR DIRECTORIOS
+cp -r dir dir6  COPIAR DIRECTORIOS -r
+
+ls -l Ver si se encuentra
+ls dir6
+f1 f1.txt f2.txt f3.txx  CONTIENE LO MISMO QUE dir3 porque se cp
+
+cp dir3/f*.txt dir4 
+ls dir4 como ya lo enviamos confirmamos se pasaron los archivos f1.txt f2.txt f3.txt prueba
+
+
+COMANDOS  [mv, rm , rmdir, cat]
+
+
+man mv
+
+touch f2
+ls -l
+mv f2/tmp
+ls /tmp
+
+touch f3
+ls -l
+
+mv f3/tmp/f3.txt
+
+ls -s
+
+ls-l /tmp/f3.txt
+
+mv f*txt /home/user0001/dir3
+cd
+ls -l
+ls dir4
+cd dir4
+ls -l
+mv f*txt/home/user001/dir3
+
+cd ..
+cd dir3
+ ls -l
+
+mv f2.txtx f2.dat  Cambia de f2.txt a name f3.txt
+ls -l
+
+cd 
+
+BORRAR Ficheros
+cd dir4
+ls -l
+
+cd
+cd dir3
+ls -l
+rm f1
+ls -l
+
+rm -i *txt  Para borrar i dice que te pregunte si vas a confirmar
+
+
+ls- l
+ls /tmp
+
+rm /tmp/f*  Borrar dentro de tmp todo lo que empieza por f
+
+cd
+ls -l
+
+rmdir dir2  rmdir: Fallo al borrar 'dir2': No existe el fichero o el directorio
+
+rmdir dir6 rmdir: Fallo al borrar 'dir2': No existe el fichero o el directorio
+
+
+rm dir3/*
+ls dir3
+rmdir dir5/*
+ls -l
+
+rmdir dir3
+ls
+Ya nos dejaría borrar el directorio
+
+rmdir dir5
+
+rm -r dir6  BORRA TODA LA CARPETA CON TODO EL CONTENIDO
+
+man ls
+
+man ls > ejemplo.txt   LE DECIMOS QUE NOS MANDE LA AYUDA A EL ARCHIVO ejemplo.txtx
+
+cat ejemplo.txt  VAMOS A LEER EL ARCHIVO CON LAS INSTRUCCIONES
+
+
+cat -n ejemplo.txt  AHORA NOS LEE EL ARCHIVO PERO LE ASIGNA UNA NUMERACIÓN DE LINEAS
+
+
+cat /etc/passwd    NOS VAN A LEER TODOS LOS USARIOS DE NUESTRO sistema
+
+
+cat /etc/group   VER TODOS LOS GRUPOS DE USUARIOS
+
+
+
+VAMOS A VER EL VIDEO 9 COMANDO VI tail, less, tree
+
+tail cola en ingles  Nos permite ver el contenido de las ultimas 10 filas de un fichero
+
+
+ls -l
+
+tail ejemplo.txt   Muestra las ultimas 10 filas del archivo
+tail -n 20 ejemplo.txt  le decimos queremos buscar las 20 ultimas 20 líneas del archivo
+
+head ejemplo.txt  muestra las 10 primeras filas de un fichero
+head -n 20 ejemplo.txt  Primeras 20 líneas de un fichera
+
+tail --help
+
+tail ejemplo.txt  10 Últimas filas
+tail -f ejemplo.txt muestra los cambios que se esten haciendo dentro del fichero
+  ejmplo abre otra terminal y ejecuta echo hola >> ejemplo.txt
+y en otra dejas  tail -f ejemplo.txt muestra los cambios que se esten haciendo dentro del archivo
+
+
+less Muestra el contenido de un archivo
+cntrl + q volvemos ala terminal
+
+su -
+apt-gt install tree
+
+exit nos salimos de root
+
+tree muestra el árbol de carpetas
+
+who muestra los usarios conectados
+
+LINKS EN LINUX
+
+INODO Almacena información de un fichero (Metadatos)
+
+pwd
+
+echo hola > hola1.txt    Crea el archivo y le asigna hola
+
+cat fichero1.txt
+
+ls -l fichero1.txt  Muestra el numero de enlaces de este archivo
+
+ln fichero1.txt fichero1_enlace.txt   ln crea un enlace fichero1_enlace.txt sobre fichero1.txt
+
+ls -l fichero1.txt 
+rw-r--r-- 2 Dr4ke Dr4ke 17 Jun 12 12:01 fichero1_.txt el 2 paso a 2 por que creamos un enlace a nuestro fichero1.txt
+
+
+ls -l fchero1_enlace.txt 
+
+rw-r--r-- 2 Dr4ke Dr4ke 17 Jun 12 12:01 fichero1_enlace.txt también aparece 2 por que tiene los mismos enlaces que fichero1.txt
+ 
+
+ls -li fichero1.txt  li ledecimos que vamos a consultar un inodo
+
+17691 -rw-r-r-- 2 Dr4ke Dr4ke 17 Jun 12 12:01 fichero1.txt  muestra el numero del inodo
+
+ls -li fichero_enlace.txt
+17691 -rw-r-r-- 2 Dr4ke Dr4ke 17 Jun 12 12:01 fichero1_enlace.txt apuntan al mismo sitio 
+
+cat fichero1.txt
+ola
+
+echo adios >> ficher1.txt
+cat fichero1.txt
+ola
+adios
+cat fichero_enlace.txt
+
+
+rm fichero1.txt  si borramos el fichero1.txt
+
+ls -l fichero1_enlace.txt 
+-rw-r-r-- 1 Dr4ke Dr4ke 17 Jun 12 12:01 fichero1.txt
+tendríamos el otro fichero1_enlace.txt pero ahora con 1 de un enlace
+
+rm fichero1_enlace.txt si lo borramos
+ya no tendiramos ningún archivo
+
+
+ENLACES SIMBOLICOS
+
+ls -s
+carpeta1      dir4         Escritorio   man   Público
+carpeta2      Documentos   f1 Música   Vídeos ejempl.txt
+
+
+
+ln -s ejemplo.txt ejemplo_enlace.txt  Creamos un enlace de tipo simbólico
+
+ls -l
+
+drwxr-xr-x 2 Dr4ke Dr4ke 2096 abr
+lrwxrwxrwx  La primera l es de link ahora aparecen asi este tipo de enlaces
+
+rm ejemplo.txt si borramos nuestro archivo original y ahora hacemos 
+ls -l
+
+ejemplo_enlace.txt -> ejemplo.txt se marcaria de color rojo inactivo
+rm ejemplo_enlace.txt por que ya no funciona
+
+
+
+COMANDO du
+du   NOS DA LA INFORMACIÓN MAS COMPLETA DE LOS DIRECTORIOS Y INDICA SU TAMAÑO
+
+ls -a para ver archivos ocultos
+
+du carpeta02
+4 carpeta02 el espacio de esta carpeta es 4
+
+man du  --Documentación  
+du -m lo pone en MB
+
+du -m carpeta01
+4 Carpeta01  Tamaño en MB
+
+du -k carpeta01
+4 Carpeta01 tiene cuatro bytes de tamaño
+
+du -p carpeta01
+4096 tamaño  en bytes
+
+du -m /usr/bin
+111 /usr/bin  Tamaño en bytes
+
+
+du -m /etc
+saca el tamaño de los directorios
+
+df Nos informa sobre la cantidad ocupado y libre en nuestro sistema
+
+df todos los archivos que tenemos en ese momento EN BYTES
+
+df -h  Tamaño que ocupa cada unidad montada lo mide en MB
+df -m espacio en un megabyte
+df -T tipo de sistema de archivos instalados
+
+
+función de autoacompletar
+
+ls
+
+cd P   cd /Plantillas TAB y autocompleta
+descargas documentos
+
+cd /de Descargas
+
+cd D y si damos doble Tab Muy Rapido nos mandaria los que empiezan por D
+Descargas/ Documentos/
+
+!!  Vuelve a ejecutar el mismo comando ultimo en utilizar
+history 5 Ultimos 5 comandos
+
+history -d 481 Borra el comando 481 del historial
+
+!299   Limpia la pantalla
+
+simular entrar con otros usuarios
+cntrl + alt f3   Abre otra sesión de tipo carácter en ese entorno
+
+Para volver al escritorio Cntr + Alternal F3
+
+VER VIDEO 13
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+$
+~
+&
+;
+< << > >>
+|
+* ? [ ]
+´ " \
+
+(){}
+
+
+
+

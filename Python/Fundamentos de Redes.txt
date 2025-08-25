@@ -1,0 +1,195 @@
+Configuración de redes WLAN, VLAN, LAN
+
+¿Qué es WLAN?
+
+¿Qué es LAN?
+
+¿Qué es VLAN?
+
+
+
+Broadcast y colisión
+
+hubs maneja el dominio de colicion es en donde estas computadoras comparten el mismo tipo de transmisión
+BRIDGe --> adminstra la información de un punto a otro
+
+SWITCH --> Maneja 
+Roueter --> Rommpe los dominios de colision y rompe los broadcast
+Permite que una red se conecte que con cualquier dispositivo
+
+Dirección física es la dirección física
+
+CMD COMO ADMINN ---> ipconfig/all
+Topologias de red
+
+00-2D-85-G6-A2-EE
+Asiganado por bits
+RJ45 
+
+Dispostivos de usario final celular iPhone
+Dispositivos de red router,switch,firewall
+
+
+Topología de red
+
+Es la forma en que se interconectan los dispositivos en una red tanto física como lógica.
+
+Topologías Físicas
+
+BUS --> Conexión directa con los dispositivos
+Anillo --> Cada uno conecta un dispositivo al siguiente y el último al primero
+Estrella --> Conecta todos los dispositivos a un punto central [SWITCH]
+Estrella Extendida --> conectan varias topologías estrellas a un punto central
+MAlla --> Cada dispositivo tiene sus propias conexiones con todos los demás
+Jerárquica --> Cada sistema secundario, se enlaza a un dispositivo principal que controla el trafico del segmento.
+
+
+CLASIFICACIÓN DE LAS REDES
+
+Las redes se clasifican en dos categorías
+• Redes LAN --> Redes de área local
+	Redes privadas
+	Zona geográfica limitada
+	Permitir a muchos usuarios acceder a medios de alto ancho de banda.
+	Proporcionar conectividad a tiempo completo a los servicios locales
+
+• Redes WAN --> Redes de área 
+
+
+¿Qué es una VPN?
+
+Una VPN es una tecnología que permite construir una res WAN a través de internet.
+
+¿Qué es el ANCHO DE BANDA?
+• El ancho de banda esta limitado por el medio físico y la tecnología utilizada
+• El ancho de banda no es gratis
+
+
+¿Qué es INTERNET?
+• Es una red global de computadoras
+
+[TIPOS DE CALBES QUE EXISTEN]
+
+CABLE COAXIAL
+• Consta de un núcleo de hilo de cobre rodeado por un aislante, un apantallamiento de metal trenzado y una cubierta externa.
+
+CABLE DE FIBRA OPTICA
+• Transportan señales digitales de datos en forma de pulsos modulados de luz. Es apropiado para transmitir datos a velocidades muy altas y con grandes capacidades.
+
+
+CONEXIÓN ADSL
+• Su gran ventaja es que no necesitaba de ningún tipo de infraestructura adicional.
+• El usuario solo necesitaba comprar un modem router
+que en muchos casos ya lo ofrece la propia operadora
+• Sus capacidades de transmisión son muy inferiores a otras tecnologías como la fibra óptica.
+
+
+CONEXIÓN FIBRA ÓPTICA
+
+• Es el tipo de conexión que nos ofrece mayores velocidades 
+• Pero debemos de tener en cuenta que es la opción más cara.
+• No produce interferencias
+• Alta fragilidad de las fibras
+
+LATENCIA Y ANCHO DE BANDA
+
+• La latencia de una conexión se puede ver influida por la multitud de factores, siendo los mas habituales el hardware, distancia geográfica entre transmisor y receptor, tecnología usada para establecer la conexión
+(ADSL, fibra, etc.
+
+• Limitaciones de Hardware
+
+
+MODELOS OSI
+Open System Interconnection
+• Tiene 7 capas
+• del 1 al 4 definen como los datos se deben de transmitir de extremo a extremo.
+• del 5 al 7 Intercambian la información
+
+• Divide las redes en funciones especificas
+• Crear un estándar para fabricantes
+
+MODELO OSI
+_____________________________________________________________________
+| CAPA  	| NOMBRE	| FUNCIÓN			     |
+----------------------------------------------------------------------
+|Capa Siete	| Aplicación	| Servicio			     |
+---------------------------------------------------------------------
+|Capa Seis    	| Presentación 	| Tipo de dato 			     |
+---------------------------------------------------------------------
+| Capa cinco	| Sesión	| Control			     |
+----------------------------------------------------------------------
+| Capa Cuatro	| Transporte	| conexión ext-ext		     |
+----------------------------------------------------------------------
+|Capa tres    	| Red	 	| ruteo 			     |
+---------------------------------------------------------------------
+| Capa dos	|Enlace de Datos|  framing			     |
+----------------------------------------------------------------------
+| Capa uno	| Física	| topología fisica		     |
+----------------------------------------------------------------------
+
+
+7. Aplicación: --> INTERFACES DE USARIO
+	Transferencia de datos e-mail páginas we,etc.
+
+6. Presentación: -->FORMATO DEL DATO
+	Representación, codificación.
+
+5. Sesión: --> SEPARAR LOS DATOS TRANSMITIDOS
+	Iniciar establecer, mantener y finalizar una sesión
+
+4. Transporte: --> TRANSMISIÓN
+	Manejo de errores y transparencia en la transmisión detección y corrección de errores.
+
+3. RED --> DIRECCIONAMIENTO
+	Determinar la ruta de los paquetes
+
+2. ENLACE DE DATOS: --> METODO DE ACCESO
+	Paquete - byte - frames compartir el medio de transmisión 
+
+1. Física: --> CARACTERISTICAS ELECTRICAS
+	Cables, conectores señales eléctricas, etc.
+
+Transporte: se encarga de decidir como se evvia la información
+
+
+
+
+UDP 
+Protocolo
+No requiere una conversación previa
+No importa el paquete
+No importa el duplicado
+
+TCP
+PROTOCOLO
+Conectividad Confiable
+
+CAPA DE RED - RAUTER
+Direccionamiento lógico
+(La mejor RUTA)
+
+PROTOCOLO DE ENRUTAMIENTO
+TABLA DE ENRUTAMINETO
+METRICA
+
+
+MODELO TCP/IP
+
+Consta de 4 capaz
+Aplicación: Aplicación
+	     Presentación
+	     Sesión
+
+Transporte: Transporte	    Red
+Internet:
+
+Acceso: 	Enlace de Datos
+		Física
+
+
+
+ACCESO: Punto de interacción o interfaz entre la red local y los protocolos TCP/IP.
+
+Responsable de aceptar paquetes IP y realizar su transmisión sobre una red específica.
+
+

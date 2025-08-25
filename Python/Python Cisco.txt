@@ -1,0 +1,299 @@
+Un lenguaje es un medio (y una herramienta) para expresar y registrar pensamientos. Hay muchos lenguajes a nuestro alrededor. Algunos de ellos no requieren ni hablar ni escribir, como el lenguaje corporal; es posible expresar tus sentimientos más profundos muy precisamente sin decir una palabra.
+
+Otro lenguaje que utilizas cada día es tu lengua materna, que utilizas para manifestar tu voluntad y reflexionar sobre la realidad. Las computadoras también tienen su propio lenguaje, llamado lenguaje máquina, que es muy rudimentario.
+
+Una computadora, incluso la más sofisticada técnicamente, está desprovista de cualquier rastro de inteligencia. Se podría decir que es como un perro bien adiestrado: responde sólo a un conjunto predeterminado de comandos conocidos.
+
+Los comandos que reconoce son muy simples. Podemos imaginar que la computadora responde a órdenes como "toma ese número, divide por otro y guarda el resultado".
+
+Lenguajes naturales vs lenguajes máquina
+Un conjunto completo de comandos conocidos se llama lista de instrucciones, a veces abreviada IL (por sus siglas en inglés). Los diferentes tipos de computadoras pueden variar según el tamaño de sus IL y las instrucciones pueden ser completamente diferentes en diferentes modelos.
+
+Nota: los lenguajes máquina son desarrollados por humanos.
+
+Ninguna computadora es actualmente capaz de crear un nuevo idioma o lenguaje. Sin embargo, eso puede cambiar pronto. Por otro lado, las personas también usan varios idiomas muy diferentes, pero estos idiomas se crearon ellos mismos. Además, todavía están evolucionando.
+
+Cada día se crean nuevas palabras y desaparecen las viejas. Estos lenguajes se llaman lenguajes naturales.
+
+
+
+1.1.4 Lenguaje máquina vs. lenguaje de alto nivel
+El IL es, de hecho, el alfabeto de un lenguaje máquina. Este es el conjunto de símbolos más simple y primario que podemos usar para dar comandos a una computadora. Es la lengua materna de la computadora.
+
+Desafortunadamente, esta lengua materna está muy lejos de la lengua materna humana. Ambos (computadoras y humanos) necesitamos algo más, un lenguaje común para computadoras y humanos, o un puente entre los dos mundos diferentes.
+
+Necesitamos un lenguaje en el que los humanos puedan escribir sus programas y un lenguaje que las computadoras pueden usar para ejecutar los programas, uno que es mucho más complejo que el lenguaje de máquina y, sin embargo, mucho más simple que el lenguaje natural.
+
+Estos lenguajes a menudo se denominan lenguajes de programación de alto nivel. Son al menos algo similares a los naturales en que usan símbolos, palabras y convenciones legibles para los humanos. Estos lenguajes permiten a los humanos expresar comandos a las computadoras que son mucho más complejos que los que ofrecen las IL.
+
+Un programa escrito en un lenguaje de programación de alto nivel se denomina código fuente (en contraste con el código máquina ejecutado por las computadoras). Del mismo modo, el archivo que contiene el código fuente se denomina archivo fuente.
+
+
+
+1.1.5 Compilación vs. Interpretación
+La programación informática es el acto de componer los elementos del lenguaje de programación seleccionado en el orden que provocará el efecto deseado. El efecto podría ser diferente en cada caso específico – depende de la imaginación, el conocimiento y la experiencia del programador.
+
+Por supuesto, dicha composición tiene que ser correcta en muchos sentidos:
+
+alfabéticamente – un programa debe estar escrito en un alfabeto reconocible, como romano, cirílico, etc.
+léxicamente – cada lenguaje de programación tiene su diccionario y hay que dominarlo; afortunadamente, es mucho más simple y pequeño que el diccionario de cualquier idioma natural;
+sintácticamente – cada idioma tiene sus reglas y hay que obedecerlas;
+semánticamente – el programa tiene que tener sentido.
+Desafortunadamente, un programador también puede cometer errores con cada uno de los cuatro sentidos anteriores. Cada uno de ellos puede hacer que el programa se vuelva completamente inútil.
+
+Supongamos que has escrito con éxito un programa. ¿Cómo persuadimos a la computadora para que lo ejecute? Tienes que convertir tu programa en lenguaje de máquina. Afortunadamente, la traducción la puede hacer una computadora, lo que hace que todo el proceso sea rápido y eficiente.
+
+Hay dos formas diferentes de transformar un programa de un lenguaje de programación de alto nivel a un lenguaje de máquina:
+
+Haz clic en las imágenes para obtener más información sobre las diferencias entre compilación e interpretación.
+
+
+
+1.1.6 ¿Qué hace el intérprete?
+Supongamos una vez más que has escrito un programa. Ahora, existe como un archivo de computadora: un programa de computadora es en realidad un fragmento de texto, por lo que el código fuente generalmente se coloca en archivos de texto.
+
+Nota: tiene que ser texto puro, sin decoraciones como diferentes fuentes, colores, imágenes incrustadas u otros medios. Ahora debes invocar al intérprete y dejar que lea tu archivo fuente.
+
+El intérprete lee el código fuente de la forma habitual en la cultura occidental: de arriba a abajo y de izquierda a derecha. Hay algunas excepciones: se cubrirán más adelante en el curso.
+
+En primer lugar, el intérprete verifica si todas las líneas posteriores son correctas (utilizando los cuatro aspectos cubiertos anteriormente).
+
+Si el compilador encuentra un error, finaliza el trabajo inmediatamente. El único resultado en este caso es un mensaje de error.
+
+El concepto de interpretación
+El intérprete te informará dónde se encuentra el error y qué lo causó. Sin embargo, estos mensajes pueden ser engañosos, ya que el intérprete no puede seguir tus intenciones exactas y puede detectar errores a cierta distancia de sus causas reales.
+
+Por ejemplo, si intentas utilizar una entidad de un nombre desconocido, causará un error, pero el error se descubrirá en el lugar donde intenta usar la entidad, no donde se introdujo el nombre de la nueva entidad.
+
+En otras palabras, el motivo suele estar ubicado un poco antes en el código, por ejemplo, en el lugar donde tenías que informar al intérprete que ibas a utilizar la entidad del nombre.
+
+Si la línea se ve bien, el intérprete intenta ejecutarlo (nota: cada línea generalmente se ejecuta por separado, por lo que el trío "leer-verificar-ejecutar" se puede repetir muchas veces, más veces mas que el número real de líneas en el archivo fuente, ya que algunas partes del código puede ejecutarse más de una vez).
+
+También es posible que una parte significativa del código pueda ejecutarse con éxito antes de que el interprete encuentra un error. Este es un comportamiento normal en este modelo de ejecución.
+
+Puedes preguntarte ahora: ¿cuál es mejor? ¿El modelo de "compilación" o el modelo de "interpretación"? No hay una respuesta obvia. De haberlo existido, uno de estos modelos habría dejado de existir hace mucho tiempo. Ambos tienen sus ventajas y sus desventajas.
+
+
+
+
+
+1. Los literales son notaciones para representar valores fijos en el código. Python tiene varios tipos de literales - es decir, un literal puede ser un número por ejemplo, 123), o una cadena (por ejemplo, "Yo soy un literal.").
+
+2. El sistema binario es un sistema numérico que emplea 2 como su base. Por lo tanto, un número binario está compuesto por 0s y 1s únicamente, por ejemplo, 1010 es 10 en decimal.
+
+Los sistemas de numeración Octales y Hexadecimales son similares pues emplean 8 y 16 como sus bases respectivamente. El sistema hexadecimal utiliza los números decimales más seis letras adicionales.
+3. Los enteros (o simplemente int) son uno de los tipos numéricos que soporta Python. Son números que no tienen una parte fraccionaria, por ejemplo, 256, o -1 (enteros negativos).
+
+4. Los números punto-flotante (o simplemente flotantes) son otro tipo numérico que soporta Python. Son números que contienen (o son capaces de contener) una parte fraccionaria, por ejemplo, 1.27.
+
+5. Para codificar un apóstrofe o una comilla dentro de una cadena se puede utilizar el carácter de escape, por ejemplo, 'I\'m happy.', o abrir y cerrar la cadena utilizando un conjunto de símbolos distintos al símbolo que se desea codificar, por ejemplo, "I'm happy." para codificar un apóstrofe, y 'El dijo "Python", no "typhoon"' para codificar comillas.
+
+6. Los valores booleanos son dos objetos constantes True y False empleados para representar valores de verdad (en contextos numéricos 1 es True, mientras que 0 es False.
+
+
+Extra  
+
+Existe un literal especial más utilizado en Python: el literal None. Este literal es llamado un objeto de NoneType, y puede ser utilizado para representar la ausencia de un valor. Pronto se hablará más acerca de ello.
+
+
+
+
+
+
+1. Una expresión es una combinación de valores (o variables, operadores, llamadas a funciones, aprenderás de ello pronto) las cuales son evaluadas y dan como resultado un valor, por ejemplo, 1 + 2.
+
+2. Los operadores son símbolos especiales o palabras clave que son capaces de operar en los valores y realizar operaciones matemáticas, por ejemplo, el * multiplica dos valores: x * y.
+
+3. Los operadores aritméticos en Python: + (suma), - (resta), * (multiplicación), / (división clásica: regresa un flotante siempre), % (módulo: divide el operando izquierdo entre el operando derecho y regresa el residuo de la operación, por ejemplo, 5 % 2 = 1), ** (exponenciación: el operando izquierdo se eleva a la potencia del operando derecho, por ejemplo, 2 ** 3 = 2 * 2 * 2 = 8), // (división entera: retorna el número resultado de la división, pero redondeado al número entero inferior más cercano, por ejemplo, 3 // 2.0 = 1.0)
+
+4. Un operador unario es un operador con solo un operando, por ejemplo, -1, o +3.
+
+5. Un operador binario es un operador con dos operandos, por ejemplo, 4 + 5, o 12 % 5.
+
+6. Algunos operadores actúan antes que otros, a esto se le llama - jerarquía de prioridades:
+
+El operador ** (exponencial) tiene la prioridad más alta;
+Posteriormente los operadores unarios + y - (nota: los operadores unarios a la derecha del operador exponencial enlazan con mayor fuerza, por ejemplo 4 ** -1 es igual a 0.25)
+Después *, /, //, y %,
+Finalmente, la prioridad más baja: los operadores binarios + y -.
+7. Las sub-expresiones dentro de paréntesis siempre se calculan primero, por ejemplo,  15 - 1 * ( 5 *( 1 + 2 ) ) = 0.
+
+8. Los operadores de exponenciación utilizan enlazado del lado derecho, por ejemplo, 2 ** 2 ** 3 = 256.
+
+
+
+¿Qué significa todo esto para ti?
+
+Python es un lenguaje interpretado. Esto significa que hereda todas las ventajas y desventajas descritas. Por supuesto, agrega algunas de sus características únicas a ambos conjuntos.
+Si deseas programar en Python, necesitarás el intérprete de Python. No podrás ejecutar tu código sin él. Afortunadamente, Python es gratuito. Esta es una de sus ventajas más importantes.
+Por razones históricddas, los lenguajes diseñados para ser utilizados en la interpretación a menudo se denominan lenguajes de scripting, mientras que la fuente los programas codificados con ellos se denominan scripts. Bien, conozcamos a Python.
+
+
+La función print() puede imprimir:
+
+a) cualquier cantidad de argumentos (incluyendo ninguno)
+
+b) cualquier cantidad de argumentos (excluyendo ninguno)
+
+c) no más de cinco argumentos
+
+d) solo un argumento
+
+¿Cuáles de los siguientes nombres de variables son ilegales?  (Selecciona dos respuestas)
+
+a) TRUE
+
+b) true
+
+c) True
+
+d) and
+
+
+¿Cuáles de las siguientes afirmaciones son verdaderas?  (Selecciona dos respuestas)
+
+a) El operador ** utiliza el enlazado del lado derecho.
+
+b) El resultado del operador / es siempre un valor entero.
+
+c) La suma precede a la multiplicación.
+
+d) El argumento a la derecha del operador % no puede ser cero.
+
+
+
+3.1.2 Comparación: operador de igualdad
+Pregunta: ¿son dos valores iguales?
+
+Para hacer esta pregunta, se utiliza el == (igual igual) operador.
+
+No olvides esta importante distinción:
+
+= es un operador de asignación, por ejemplo, a = b asigna a la varable a el valor de b;
+== es una pregunta ¿Son estos valores iguales? así que a == b compara a y b.
+
+
+Es un operador binario con enlazado del lado izquierdo. Necesita dos argumentos y verifica si son iguales.
+
+3.1.4 Operadores
+
+Igualdad: El operador igual a (==)
+
+El operador == (igual a) compara los valores de dos operandos. Si son iguales, el resultado de la comparación es True. Si no son iguales, el resultado de la comparación es False.
+
+Observa la comparación de igualdad a continuación - ¿Cuál es el resultado de esta operación?
+
+var === 0
+
+Desigualdad: el operador no es igual a (!=)
+El operador != (no es igual a) también compara los valores de dos operandos. Aquí está la diferencia: si son iguales, el resultado de la comparación es False. Si no son iguales, el resultado de la comparación es True.
+
+Ahora echa un vistazo a la comparación de desigualdad a continuación - ¿puedes adivinar el resultado de esta operación?
+
+var = 0  # Asignando 0 a var
+print(var != 0)
+ 
+var = 1  # Asignando 1 a var
+print(var != 0)
+
+
+Operadores de comparación: mayor que
+También se puede hacer una pregunta de comparación usando el operador > (mayor que).
+
+Si deseas saber si hay más ovejas negras que blancas, puedes escribirlo de la siguiente manera:
+
+
+
+Operadores de comparación: mayor o igual que
+El operador mayor que tiene otra variante especial, una variante no estricta, pero se denota de manera diferente que la notación aritmética clásica: >= (mayor o igual que).
+
+Hay dos signos subsecuentes, no uno.
+
+Ambos operadores (estrictos y no estrictos), así como los otros dos que se analizan en la siguiente sección, son operadores binarios con enlazado del lado izquierdo, y su prioridad es mayor que la mostrada por == y !=.
+
+Si queremos saber si tenemos que usar un gorro o no, nos hacemos la siguiente pregunta:
+
+Operadores de comparación: menor o igual que
+Como probablemente ya hayas adivinado, los operadores utilizados en este caso son: El operador < (menor que) y su hermano no estricto: <= (menor o igual que).
+
+Observa este ejemplo simple:
+
+
+
+
+
+
+
+3.1.7 Condiciones y ejecución condicional
+Ya sabes como hacer preguntas a Python, pero aún no sabes como hacer un uso razonable de las respuestas. Se debe tener un mecanismo que le permita hacer algo si se cumple una condición, y no hacerlo si no se cumple.
+
+Es como en la vida real: haces ciertas cosas o no cuando se cumple una condición específica, por ejemplo, sales a caminar si el clima es bueno, o te quedas en casa si está húmedo y frío.
+
+Para tomar tales decisiones, Python ofrece una instrucción especial. Debido a su naturaleza y su aplicación, se denomina instrucción condicional (o sentencia condicional).
+
+Existen varias variantes de la misma. Comenzaremos con la más simple, aumentando la dificultad lentamente.
+
+La primera forma de una sentencia condicional, que puede ver a continuación, está escrita de manera muy informal pero figurada:
+
+if true_or_not:
+    do_this_if_true
+
+
+Esta sentencia condicional consta de los siguientes elementos, estrictamente necesarios en este orden:
+
+La palabra clave reservada if;
+Uno o más espacios en blanco;
+Una expresión (una pregunta o una respuesta) cuyo valor se interpretar únicamente en términos de True (cuando su valor no sea cero) y False (cuando sea igual a cero);
+Unos dos puntos seguidos de una nuevalínea;
+Una instrucción con sangría o un conjunto de instrucciones (se requiere absolutamente al menos una instrucción); la sangría se puede lograr de dos maneras: insertando un número particular de espacios (la recomendación es usar cuatro espacios de sangría), o usando el tabulador; nota: si hay mas de una instrucción en la parte con sangría, la sangría debe ser la misma en todas las líneas; aunque puede parecer lo mismo si se mezclan tabuladores con espacios, es importante que todas las sangrías sean exactamente iguales Python 3 no permite mezclar espacios y tabuladores para la sangría.
+¿Cómo funciona esta sentencia?
+
+Si la expresión true_or_not representa la verdad (es decir, su valor no es igual a cero), las sentencias con sangría se ejecutarán;
+Si la expresión true_or_not no representa la verdad (es decir, su valor es igual a cero), las sentencias con sangría se omitirán (ignorado),
+
+y la siguiente instrucción ejecutada será la siguiente al nivel de la sangría original.
+
+En la vida real, a menudo expresamos un deseo:
+
+si el clima es bueno, saldremos a caminar
+
+después, almorzaremos
+
+
+Como puedes ver, almorzar no es una actividad condicional y no depende del clima.
+
+Sabiendo que condiciones influyen en nuestro comportamiento y asumiendo que tenemos las funciones sin parámetros go_for_a_walk() y have_lunch(), podemos escribir el siguiente fragmento de código:
+
+Se debe prestar atención adicional a este caso:
+
+No debes usar else sin un if precedente;
+else siempre es la última rama de la cascada, independientemente de si has usado elif o no;
+else es una parte opcional de la cascada, y puede omitirse;
+Si hay una rama else en la cascada, solo se ejecuta una de todas las ramas;
+Si no hay una rama else, es posible que no se ejecute ninguna de las opciones disponibles.
+Esto puede sonar un poco desconcertante, pero ojalá que algunos ejemplos simples ayuden a comprenderlo mejor.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

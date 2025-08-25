@@ -1,0 +1,1087 @@
+Linux Administración
+
+Ansible o Puppet Herramientas de automatización
+Herramientas de monitoreo y gestión de sistemas (Nagios, Abbix)
+Conocimientos de virtualización y contenedores Docker, Kubernetes
+Resolución de problemas y habilidades de diagnostico
+
+
+
+# Guía Completa de Administrador de Linux
+
+## Índice
+1. [Introducción](#introducción)
+2. [Fundamentos del Sistema](#fundamentos-del-sistema)
+3. [Gestión de Usuarios y Permisos](#gestión-de-usuarios-y-permisos)
+4. [Sistema de Archivos](#sistema-de-archivos)
+5. [Gestión de Procesos](#gestión-de-procesos)
+6. [Redes y Conectividad](#redes-y-conectividad)
+7. [Servicios y Demonios](#servicios-y-demonios)
+8. [Seguridad del Sistema](#seguridad-del-sistema)
+9. [Monitoreo y Logs](#monitoreo-y-logs)
+10. [Respaldo y Recuperación](#respaldo-y-recuperación)
+11. [Automatización](#automatización)
+12. [Resolución de Problemas](#resolución-de-problemas)
+
+---
+
+## Introducción
+
+La administración de sistemas Linux requiere un conocimiento profundo de los componentes del sistema operativo, herramientas de línea de comandos y mejores prácticas de seguridad. Esta guía cubre todos los aspectos esenciales para convertirse en un administrador Linux competente.
+
+### Distribuciones Principales
+- **Red Hat Enterprise Linux (RHEL)** y derivados (CentOS, Rocky Linux, AlmaLinux)
+- **Ubuntu** y derivados de Debian
+- **SUSE Linux Enterprise Server (SLES)**
+- **Arch Linux** para usuarios avanzados
+
+---
+
+## Fundamentos del Sistema
+
+### Estructura del Sistema de Archivos
+
+El sistema de archivos Linux sigue el estándar FHS (Filesystem Hierarchy Standard):
+
+```
+/
+├── bin/          # Binarios esenciales del sistema
+├── boot/         # Archivos de arranque del kernel
+├── dev/          # Archivos de dispositivos
+├── etc/          # Archivos de configuración del sistema
+├── home/         # Directorios de usuarios
+├── lib/          # Bibliotecas del sistema
+├── media/        # Puntos de montaje para medios removibles
+├── mnt/          # Puntos de montaje temporales
+├── opt/          # Software opcional
+├── proc/         # Sistema de archivos virtual del kernel
+├── root/         # Directorio home del usuario root
+├── run/          # Archivos de tiempo de ejecución
+├── sbin/         # Binarios del sistema (administrador)
+├── sys/          # Interfaz del kernel sysfs
+├── tmp/          # Archivos temporales
+├── usr/          # Programas de usuario
+└── var/          # Datos variables
+```
+
+### Comandos Fundamentales
+
+#### Navegación y Exploración
+```bash
+# Navegación básica
+pwd                    # Mostrar directorio actual
+cd /ruta/al/directorio # Cambiar directorio
+ls -la                 # Listar archivos con detalles
+tree                   # Mostrar estructura de directorios
+
+# Búsqueda de archivos
+find /ruta -name "archivo*"
+locate archivo
+which comando
+whereis programa
+```
+
+#### Manipulación de Archivos
+```bash
+# Crear y editar
+touch archivo.txt
+mkdir -p /ruta/completa/directorio
+cp -r origen destino
+mv archivo nuevo_nombre
+rm -rf directorio
+
+# Visualización
+cat archivo.txt
+less archivo.txt
+head -n 10 archivo.txt
+tail -f /var/log/syslog
+```
+
+---
+
+## Gestión de Usuarios y Permisos
+
+### Administración de Usuarios
+
+#### Crear y Gestionar Usuarios
+```bash
+# Crear usuario
+useradd -m -s /bin/bash usuario
+passwd usuario
+
+# Modificar usuario
+usermod -aG grupo usuario
+usermod -s /bin/zsh usuario
+usermod -l nuevo_nombre usuario_actual
+
+# Eliminar usuario
+userdel -r usuario  # -r elimina también el directorio home
+```
+
+#### Gestión de Grupos
+```bash
+# Crear grupo
+groupadd nombre_grupo
+
+# Agregar usuario a grupo
+gpasswd -a usuario grupo
+
+# Eliminar usuario de grupo
+gpasswd -d usuario grupo
+
+# Ver grupos de un usuario
+groups usuario
+id usuario
+```
+
+### Sistema de Permisos
+
+#### Permisos Básicos (rwx)
+```bash
+# Cambiar permisos
+chmod 755 archivo        # rwxr-xr-x
+chmod u+x,g-w,o-r archivo
+chmod -R 644 directorio/
+
+# Cambiar propietario
+chown usuario:grupo archivo
+chown -R usuario: directorio/
+
+# Permisos especiales
+chmod +t directorio/     # Sticky bit
+chmod g+s directorio/    # SGID
+chmod u+s programa       # SUID
+```
+
+#### Access Control Lists (ACL)
+```bash
+# Ver ACL
+getfacl archivo
+
+# Establecer ACL
+setfacl -m u:usuario:rwx archivo
+setfacl -m g:grupo:r-x directorio
+setfacl -R -m d:u:usuario:rwx directorio/
+
+# Eliminar ACL
+setfacl -x u:usuario archivo
+setfacl -b archivo  # Eliminar todas las ACL
+```
+
+---
+
+## Sistema de Archivos
+
+### Gestión de Particiones
+
+#### Herramientas de Particionado
+```bash
+# Ver particiones
+lsblk
+fdisk -l
+parted -l
+
+# Crear particiones con fdisk
+fdisk /dev/sdb
+# Comandos dentro de fdisk:
+# n - nueva partición
+# d - eliminar partición
+# p - mostrar tabla de particiones
+# w - escribir cambios
+
+# Usando parted (más moderno)
+parted /dev/sdb
+(parted) mklabel gpt
+(parted) mkpart primary ext4 1MiB 100%
+(parted) quit
+```
+
+#### Formateo de Sistemas de Archivos
+```bash
+# Formatear particiones
+mkfs.ext4 /dev/sdb1
+mkfs.xfs /dev/sdb1
+mkfs.btrfs /dev/sdb1
+
+# Formatear con etiqueta
+mkfs.ext4 -L "MiDisco" /dev/sdb1
+
+# Verificar sistema de archivos
+fsck /dev/sdb1
+fsck.ext4 -f /dev/sdb1
+```
+
+### Montaje de Sistemas de Archivos
+
+#### Montaje Manual
+```bash
+# Crear punto de montaje
+mkdir /mnt/disco
+
+# Montar sistema de archivos
+mount /dev/sdb1 /mnt/disco
+mount -t ext4 /dev/sdb1 /mnt/disco
+
+# Desmontar
+umount /mnt/disco
+```
+
+#### Montaje Automático (/etc/fstab)
+```bash
+# Editar /etc/fstab
+/dev/sdb1    /mnt/disco    ext4    defaults,noatime    0    2
+
+# Sintaxis fstab:
+# dispositivo  punto_montaje  tipo  opciones  dump  fsck
+
+# Montar todos los sistemas según fstab
+mount -a
+
+# Verificar configuración fstab
+findmnt --verify
+```
+
+### LVM (Logical Volume Manager)
+
+#### Conceptos Básicos
+- **Physical Volume (PV)**: Disco físico
+- **Volume Group (VG)**: Grupo de discos físicos
+- **Logical Volume (LV)**: Partición lógica
+
+#### Comandos LVM
+```bash
+# Crear Physical Volume
+pvcreate /dev/sdb /dev/sdc
+
+# Crear Volume Group
+vgcreate mi_vg /dev/sdb /dev/sdc
+
+# Crear Logical Volume
+lvcreate -L 10G -n mi_lv mi_vg
+lvcreate -l 100%FREE -n mi_lv mi_vg
+
+# Extender Logical Volume
+lvextend -L +5G /dev/mi_vg/mi_lv
+resize2fs /dev/mi_vg/mi_lv  # Para ext4
+xfs_growfs /mnt/punto       # Para XFS
+
+# Ver información
+pvdisplay
+vgdisplay
+lvdisplay
+```
+
+---
+
+## Gestión de Procesos
+
+### Monitoreo de Procesos
+
+#### Comandos Básicos
+```bash
+# Ver procesos
+ps aux
+ps -ef
+pstree
+
+# Procesos en tiempo real
+top
+htop
+atop
+
+# Información detallada de proceso
+cat /proc/PID/status
+cat /proc/PID/cmdline
+```
+
+#### Gestión de Procesos
+```bash
+# Ejecutar en segundo plano
+comando &
+nohup comando &
+
+# Control de trabajos
+jobs
+bg %1
+fg %1
+
+# Enviar señales
+kill PID
+kill -9 PID      # SIGKILL (forzar terminación)
+kill -15 PID     # SIGTERM (terminación normal)
+killall proceso
+pkill -f patrón
+```
+
+### Programación de Tareas
+
+#### Crontab
+```bash
+# Editar crontab del usuario actual
+crontab -e
+
+# Ver crontab
+crontab -l
+
+# Formato crontab:
+# minuto hora día mes día_semana comando
+# 0 2 * * * /usr/bin/backup.sh
+# 30 */4 * * * /usr/bin/mantenimiento.sh
+
+# Crontab del sistema
+/etc/crontab
+/etc/cron.d/
+/etc/cron.daily/
+/etc/cron.weekly/
+/etc/cron.monthly/
+```
+
+#### Systemd Timers
+```bash
+# Ver timers activos
+systemctl list-timers
+
+# Crear timer personalizado
+/etc/systemd/system/mi-tarea.timer
+/etc/systemd/system/mi-tarea.service
+
+# Habilitar timer
+systemctl enable mi-tarea.timer
+systemctl start mi-tarea.timer
+```
+
+---
+
+## Redes y Conectividad
+
+### Configuración de Red
+
+#### Información de Red
+```bash
+# Ver interfaces de red
+ip addr show
+ip link show
+ifconfig
+
+# Ver rutas
+ip route show
+route -n
+
+# Estadísticas de red
+ss -tuln
+netstat -tuln
+```
+
+#### Configuración de Interfaces
+
+**Distribuciones basadas en Red Hat:**
+```bash
+# /etc/sysconfig/network-scripts/ifcfg-eth0
+TYPE=Ethernet
+BOOTPROTO=static
+IPADDR=192.168.1.100
+NETMASK=255.255.255.0
+GATEWAY=192.168.1.1
+DNS1=8.8.8.8
+ONBOOT=yes
+```
+
+**Distribuciones basadas en Debian:**
+```bash
+# /etc/network/interfaces
+auto eth0
+iface eth0 inet static
+    address 192.168.1.100
+    netmask 255.255.255.0
+    gateway 192.168.1.1
+    dns-nameservers 8.8.8.8
+```
+
+**Netplan (Ubuntu 18.04+):**
+```yaml
+# /etc/netplan/01-netcfg.yaml
+network:
+  version: 2
+  renderer: networkd
+  ethernets:
+    eth0:
+      addresses: [192.168.1.100/24]
+      gateway4: 192.168.1.1
+      nameservers:
+        addresses: [8.8.8.8, 8.8.4.4]
+```
+
+### Herramientas de Diagnóstico
+
+#### Conectividad
+```bash
+# Ping
+ping google.com
+ping -c 4 192.168.1.1
+
+# Trazado de ruta
+traceroute google.com
+mtr google.com
+
+# DNS
+nslookup google.com
+dig google.com
+host google.com
+```
+
+#### Puertos y Servicios
+```bash
+# Escaneo de puertos
+nmap -sT 192.168.1.1
+nmap -sS -O 192.168.1.0/24
+
+# Conexiones activas
+ss -tuln
+netstat -tuln
+
+# Verificar servicio específico
+telnet servidor 80
+nc -zv servidor 22
+```
+
+### Firewall
+
+#### iptables
+```bash
+# Ver reglas
+iptables -L -n -v
+
+# Reglas básicas
+iptables -A INPUT -p tcp --dport 22 -j ACCEPT
+iptables -A INPUT -p tcp --dport 80 -j ACCEPT
+iptables -A INPUT -j DROP
+
+# Guardar reglas
+iptables-save > /etc/iptables/rules.v4
+```
+
+#### firewalld (Red Hat/CentOS)
+```bash
+# Estado del firewall
+firewall-cmd --state
+
+# Zonas disponibles
+firewall-cmd --get-zones
+
+# Servicios permitidos
+firewall-cmd --list-services
+
+# Agregar servicio
+firewall-cmd --add-service=http --permanent
+firewall-cmd --reload
+
+# Agregar puerto
+firewall-cmd --add-port=8080/tcp --permanent
+```
+
+#### ufw (Ubuntu)
+```bash
+# Habilitar firewall
+ufw enable
+
+# Reglas básicas
+ufw allow ssh
+ufw allow 80/tcp
+ufw allow from 192.168.1.0/24
+
+# Ver estado
+ufw status verbose
+```
+
+---
+
+## Servicios y Demonios
+
+### Systemd
+
+#### Gestión de Servicios
+```bash
+# Estado de servicios
+systemctl status servicio
+systemctl is-active servicio
+systemctl is-enabled servicio
+
+# Control de servicios
+systemctl start servicio
+systemctl stop servicio
+systemctl restart servicio
+systemctl reload servicio
+
+# Habilitar/deshabilitar al inicio
+systemctl enable servicio
+systemctl disable servicio
+
+# Ver todos los servicios
+systemctl list-units --type=service
+systemctl list-unit-files --type=service
+```
+
+#### Crear Servicios Personalizados
+```ini
+# /etc/systemd/system/mi-aplicacion.service
+[Unit]
+Description=Mi Aplicación
+After=network.target
+
+[Service]
+Type=simple
+User=usuario
+Group=grupo
+WorkingDirectory=/opt/mi-aplicacion
+ExecStart=/opt/mi-aplicacion/bin/app
+Restart=always
+RestartSec=10
+
+[Install]
+WantedBy=multi-user.target
+```
+
+#### Logs de Systemd
+```bash
+# Ver logs del sistema
+journalctl
+
+# Logs de un servicio específico
+journalctl -u servicio
+
+# Logs en tiempo real
+journalctl -f
+
+# Logs desde cierta fecha
+journalctl --since "2024-01-01"
+journalctl --until "1 hour ago"
+
+# Limpiar logs antiguos
+journalctl --vacuum-time=30d
+journalctl --vacuum-size=100M
+```
+
+---
+
+## Seguridad del Sistema
+
+### SSH y Acceso Remoto
+
+#### Configuración SSH
+```bash
+# /etc/ssh/sshd_config
+Port 2222
+PermitRootLogin no
+PasswordAuthentication no
+PubkeyAuthentication yes
+AllowUsers usuario1 usuario2
+```
+
+#### Claves SSH
+```bash
+# Generar par de claves
+ssh-keygen -t rsa -b 4096 -C "email@ejemplo.com"
+ssh-keygen -t ed25519 -C "email@ejemplo.com"
+
+# Copiar clave pública al servidor
+ssh-copy-id usuario@servidor
+ssh-copy-id -i ~/.ssh/mi_clave.pub usuario@servidor
+
+# Configuración del cliente SSH
+# ~/.ssh/config
+Host servidor
+    HostName 192.168.1.100
+    User usuario
+    Port 2222
+    IdentityFile ~/.ssh/mi_clave
+```
+
+### Actualizaciones de Security
+
+#### Red Hat/CentOS
+```bash
+# Actualizar sistema
+yum update
+dnf update
+
+# Actualizaciones de seguridad solamente
+yum update --security
+dnf update --security
+
+# Ver actualizaciones disponibles
+yum check-update
+```
+
+#### Debian/Ubuntu
+```bash
+# Actualizar lista de paquetes
+apt update
+
+# Actualizar sistema
+apt upgrade
+apt full-upgrade
+
+# Actualizaciones automáticas de seguridad
+apt install unattended-upgrades
+dpkg-reconfigure unattended-upgrades
+```
+
+### Hardening del Sistema
+
+#### Configuraciones Básicas de Seguridad
+```bash
+# Deshabilitar servicios innecesarios
+systemctl disable bluetooth
+systemctl disable cups
+
+# Configurar límites de recursos
+# /etc/security/limits.conf
+* hard nproc 65536
+* soft nproc 65536
+* hard nofile 65536
+* soft nofile 65536
+
+# Configurar parámetros del kernel
+# /etc/sysctl.conf
+net.ipv4.ip_forward = 0
+net.ipv4.conf.all.send_redirects = 0
+net.ipv4.conf.all.accept_redirects = 0
+kernel.dmesg_restrict = 1
+```
+
+#### Fail2Ban
+```bash
+# Instalar fail2ban
+apt install fail2ban  # Debian/Ubuntu
+yum install fail2ban  # RHEL/CentOS
+
+# Configuración básica
+# /etc/fail2ban/jail.local
+[DEFAULT]
+bantime = 3600
+findtime = 600
+maxretry = 3
+
+[sshd]
+enabled = true
+port = ssh
+filter = sshd
+logpath = /var/log/auth.log
+maxretry = 3
+
+# Iniciar servicio
+systemctl enable fail2ban
+systemctl start fail2ban
+```
+
+---
+
+## Monitoreo y Logs
+
+### Sistema de Logs
+
+#### Configuración de Rsyslog
+```bash
+# /etc/rsyslog.conf
+# Reglas de logging
+*.info;mail.none;authpriv.none;cron.none    /var/log/messages
+authpriv.*                                  /var/log/secure
+mail.*                                      /var/log/maillog
+cron.*                                      /var/log/cron
+
+# Recargar configuración
+systemctl restart rsyslog
+```
+
+#### Rotación de Logs
+```bash
+# /etc/logrotate.conf
+/var/log/messages {
+    weekly
+    rotate 4
+    compress
+    delaycompress
+    missingok
+    notifempty
+    create 644 root root
+}
+
+# Ejecutar rotación manualmente
+logrotate -f /etc/logrotate.conf
+```
+
+### Monitoreo del Sistema
+
+#### Herramientas de Monitoreo
+```bash
+# Uso de recursos
+top
+htop
+iotop
+vmstat 1
+iostat 1
+
+# Espacio en disco
+df -h
+du -sh /*
+ncdu /
+
+# Memoria
+free -h
+cat /proc/meminfo
+
+# CPU
+lscpu
+cat /proc/cpuinfo
+```
+
+#### Nagios/Icinga (Conceptos Básicos)
+```bash
+# Configuración de host
+define host {
+    use                     linux-server
+    host_name               servidor-web
+    alias                   Servidor Web
+    address                 192.168.1.100
+}
+
+# Configuración de servicio
+define service {
+    use                     generic-service
+    host_name               servidor-web
+    service_description     HTTP
+    check_command           check_http
+}
+```
+
+---
+
+## Respaldo y Recuperación
+
+### Estrategias de Respaldo
+
+#### Respaldos con rsync
+```bash
+# Respaldo básico
+rsync -av /origen/ /destino/
+
+# Respaldo remoto
+rsync -av -e ssh /origen/ usuario@servidor:/destino/
+
+# Respaldo incremental
+rsync -av --delete /origen/ /destino/
+
+# Excluir archivos
+rsync -av --exclude='*.tmp' --exclude='cache/' /origen/ /destino/
+```
+
+#### Respaldos con tar
+```bash
+# Crear archivo comprimido
+tar -czf respaldo_$(date +%Y%m%d).tar.gz /directorio/
+
+# Crear respaldo incremental
+tar -czf respaldo_completo.tar.gz /directorio/
+tar -czf respaldo_incremental.tar.gz --newer-mtime="2024-01-01" /directorio/
+
+# Restaurar
+tar -xzf respaldo.tar.gz -C /destino/
+```
+
+#### Automatización de Respaldos
+```bash
+#!/bin/bash
+# Script de respaldo automático
+
+FECHA=$(date +%Y%m%d_%H%M%S)
+ORIGEN="/home"
+DESTINO="/backup"
+LOG="/var/log/backup.log"
+
+echo "$(date): Iniciando respaldo" >> $LOG
+
+rsync -av --delete $ORIGEN/ $DESTINO/backup_$FECHA/ >> $LOG 2>&1
+
+if [ $? -eq 0 ]; then
+    echo "$(date): Respaldo completado exitosamente" >> $LOG
+else
+    echo "$(date): Error en el respaldo" >> $LOG
+fi
+
+# Eliminar respaldos antiguos (más de 30 días)
+find $DESTINO -type d -name "backup_*" -mtime +30 -exec rm -rf {} \;
+```
+
+### Recuperación del Sistema
+
+#### Modo de Rescate
+```bash
+# Iniciar en modo de rescate
+systemctl rescue
+
+# Montar sistema de archivos en modo de solo lectura
+mount -o remount,ro /
+
+# Verificar y reparar sistema de archivos
+fsck /dev/sda1
+```
+
+#### Recuperación con Live CD/USB
+```bash
+# Montar sistema dañado
+mkdir /mnt/rescue
+mount /dev/sda1 /mnt/rescue
+
+# Hacer chroot al sistema
+chroot /mnt/rescue
+
+# Reparar GRUB
+grub2-install /dev/sda
+grub2-mkconfig -o /boot/grub2/grub.cfg
+```
+
+---
+
+## Automatización
+
+### Scripts de Shell
+
+#### Estructura Básica
+```bash
+#!/bin/bash
+
+# Variables
+USUARIO=$(whoami)
+FECHA=$(date +%Y-%m-%d)
+
+# Funciones
+function log_message() {
+    echo "$(date '+%Y-%m-%d %H:%M:%S'): $1" >> /var/log/script.log
+}
+
+# Verificar si el usuario es root
+if [ "$EUID" -ne 0 ]; then
+    echo "Este script debe ejecutarse como root"
+    exit 1
+fi
+
+# Procesamiento de argumentos
+while getopts "u:d:h" opt; do
+    case $opt in
+        u) USUARIO="$OPTARG" ;;
+        d) DIRECTORIO="$OPTARG" ;;
+        h) echo "Uso: $0 -u usuario -d directorio"; exit 0 ;;
+        *) echo "Opción inválida"; exit 1 ;;
+    esac
+done
+
+log_message "Script iniciado por $USUARIO"
+```
+
+### Ansible (Introducción)
+
+#### Inventario
+```ini
+# /etc/ansible/hosts
+[servidores_web]
+web1.ejemplo.com
+web2.ejemplo.com
+
+[servidores_db]
+db1.ejemplo.com
+db2.ejemplo.com
+
+[servidores_web:vars]
+http_port=80
+```
+
+#### Playbook Básico
+```yaml
+---
+- name: Configurar servidores web
+  hosts: servidores_web
+  become: yes
+  
+  tasks:
+    - name: Instalar Apache
+      yum:
+        name: httpd
+        state: present
+    
+    - name: Iniciar servicio Apache
+      systemd:
+        name: httpd
+        state: started
+        enabled: yes
+    
+    - name: Copiar página web
+      template:
+        src: index.html.j2
+        dest: /var/www/html/index.html
+```
+
+---
+
+## Resolución de Problemas
+
+### Metodología de Diagnóstico
+
+#### Proceso Sistemático
+1. **Identificar el problema**: ¿Qué exactamente no funciona?
+2. **Recopilar información**: Logs, mensajes de error, síntomas
+3. **Reproducir el problema**: ¿Es consistente?
+4. **Aislar variables**: ¿Cuándo comenzó el problema?
+5. **Generar hipótesis**: Posibles causas
+6. **Probar soluciones**: Una a la vez
+7. **Documentar la solución**: Para futuras referencias
+
+#### Herramientas de Diagnóstico
+```bash
+# Sistema general
+dmesg | tail
+journalctl -xe
+systemctl --failed
+
+# Rendimiento
+uptime
+iostat 1 5
+vmstat 1 5
+sar -u 1 5
+
+# Red
+ping -c 4 gateway
+ss -tuln
+iptables -L -n
+
+# Disco
+df -h
+lsof +D /punto/montaje
+```
+
+### Problemas Comunes
+
+#### Sistema No Inicia
+```bash
+# Verificar GRUB
+# En el menú de GRUB, presionar 'e' para editar
+# Agregar 'init=/bin/bash' al final de la línea del kernel
+
+# Una vez en el shell de emergencia:
+mount -o remount,rw /
+passwd root  # Cambiar contraseña si es necesario
+exec /sbin/init
+```
+
+#### Alto Uso de CPU/Memoria
+```bash
+# Identificar procesos problemáticos
+top -o %CPU
+ps aux --sort=-%cpu | head -10
+ps aux --sort=-%mem | head -10
+
+# Analizar procesos específicos
+strace -p PID
+lsof -p PID
+```
+
+#### Problemas de Red
+```bash
+# Verificar configuración
+ip addr show
+ip route show
+
+# Verificar DNS
+nslookup google.com
+dig @8.8.8.8 google.com
+
+# Verificar conectividad
+ping gateway
+traceroute destino
+mtr destino
+```
+
+#### Espacio en Disco Lleno
+```bash
+# Encontrar archivos grandes
+find / -type f -size +100M 2>/dev/null
+du -ah / | sort -hr | head -20
+
+# Limpiar archivos temporales
+rm -rf /tmp/*
+journalctl --vacuum-size=100M
+
+# Verificar inodos
+df -i
+```
+
+### Herramientas Avanzadas
+
+#### strace y ltrace
+```bash
+# Rastrear llamadas al sistema
+strace -p PID
+strace -o trace.log comando
+
+# Rastrear llamadas a bibliotecas
+ltrace -p PID
+```
+
+#### Análisis de Rendimiento con perf
+```bash
+# Instalar herramientas de rendimiento
+yum install perf  # RHEL/CentOS
+apt install linux-tools-generic  # Ubuntu
+
+# Analizar rendimiento
+perf top
+perf record -g programa
+perf report
+```
+
+---
+
+## Mejores Prácticas
+
+### Seguridad
+- Mantener el sistema actualizado
+- Usar principio de menor privilegio
+- Implementar autenticación multi-factor
+- Realizar auditorías regulares de seguridad
+- Mantener respaldos actualizados y probados
+
+### Administración
+- Documentar todos los cambios
+- Usar control de versiones para configuraciones
+- Implementar monitoreo proactivo
+- Establecer procedimientos de escalamiento
+- Capacitación continua del equipo
+
+### Automatización
+- Automatizar tareas repetitivas
+- Usar herramientas de gestión de configuración
+- Implementar CI/CD para infraestructura
+- Monitorear y alertar automáticamente
+
+---
+
+## Recursos Adicionales
+
+### Documentación Oficial
+- Red Hat System Administrator's Guide
+- Ubuntu Server Guide
+- SUSE Linux Enterprise Server Documentation
+- Arch Linux Wiki
+
+### Herramientas Útiles
+- **Monitoring**: Nagios, Zabbix, Prometheus
+- **Log Management**: ELK Stack, Splunk
+- **Configuration Management**: Ansible, Puppet, Chef
+- **Container**: Docker, Podman, Kubernetes
+
+### Certificaciones
+- **Red Hat Certified System Administrator (RHCSA)**
+- **Red Hat Certified Engineer (RHCE)**
+- **Linux Professional Institute (LPI)**
+- **CompTIA Linux+**
+
+Esta guía proporciona una base sólida para la administración de sistemas Linux. La práctica constante y la experiencia real son fundamentales para dominar estos conceptos y convertirse en un administrador Linux competente.

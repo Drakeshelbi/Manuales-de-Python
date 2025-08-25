@@ -1,0 +1,464 @@
+
+Cntr + Shif + Fecha abajo seleccionar rango hacia abajo
+Cntrl + L Filtrar en donde te posiciones
+Cntr + B Buscar
+Cntr + Alt = Suma
+Control + Shift + '+'
+F4  = Referencia Absoluta
+Si antes de que terminar dos funciones quieres ver el primar resultado f9 Cntrl + z te devuelve a la función escrita para que la termines
+Cmtrol + '+' En medio de uuna columnas puedes agragra nueva columna
+Preguntas de Excel
+
+
+
+
+TABLA
+________________________________________________________________
+Empresa  |País 		|Negocio, 	|Valor,		| Icono
+----------------------------------------------------------------
+Siemens  |Alemania	|Conglomerados  |$131.44 	|🔽
+----------------------------------------------------------------
+USA LA HERRAMIENTA CONDICIONAL
+
+Pregunta 1. Resalte las 5 empresas con menor valor
+
+Column [Valor]  Cntrl + Shif + Abajo > Formato Condiconal > 10 pasa a 5 valores inferiores 
+
+Pregunta 2. Reslate las 5 empresas con mayor valor
+
+Column [Valor]  Cntrl + Shif + Abajo > Formato Condiconal > 10 pasa a 5 valores Superiores En el filtro filtras por color verde
+
+
+
+UTILICE UNA FÓRMULA
+
+Pregunta 3: Identifique las empresas por encima y por deabjo del promedio con un icono
+
+
+Agrega una columna Icono
+Cntrl + shitf + L filtrar
+Despues A1 escribes
+=PROMEDIO(Te situas en valor Cntrl + SHIFt + Abajo como debemos de obtener el valor absoluto F4 quedaria asi
+
+=PROMEDIO($J$3:$J$102)
+
+Ahora debemos de colocar una condición
+
+Funcion si
+
+=SI(J3>=PROMEDIO($J$3:$J$102),"✅","🔽")
+
+Centramos 
+y doble clic para que se acomplete hacia abajo
+
+PARTE NIVEL INTERMEDIA
+
+Una Empresa vende boligrafos a 0.9 con usos costos fijos de $8500 y un costo unitario de producción de $0.35 según el modelo descrito en la tabla azul
+
+¿Calcule las unidades medidas que debe de vender para producir unas utilidades de $8500?
+____________________________
+|__Supuesto_________________|
+|__Precio_de_venta___  $0.90|
+|Costos uni. Produccion $0.35
+|Costos Fijos 		$8,500
+|--------------------------
+ 
+
+--------------------
+Rentabilidad
+-------------------
+Unidades Vendidas
+Ingresos
+Costos Variables
+Costos Fijos
+_____________
+Utilidad
+--------------
+
+
+
+
+# Excel Formulas Guide - Complete Reference with Examples
+
+## MATHEMATICAL FUNCTIONS
+
+### SUM
+**Purpose:** Adds all numbers in a range
+```
+=SUM(A1:A10)
+=SUM(A1,B1,C1)
+=SUM(A1:A5,C1:C5)
+```
+**Example:** If A1:A3 contains 10, 20, 30, then =SUM(A1:A3) returns 60
+
+### AVERAGE
+**Purpose:** Calculates the arithmetic mean
+```
+=AVERAGE(A1:A10)
+=AVERAGE(A1,B1,C1)
+```
+**Example:** If A1:A3 contains 10, 20, 30, then =AVERAGE(A1:A3) returns 20
+
+### COUNT
+**Purpose:** Counts cells containing numbers
+```
+=COUNT(A1:A10)
+```
+**Example:** If A1:A5 contains 1, 2, "text", 4, blank, then =COUNT(A1:A5) returns 3
+
+### COUNTA
+**Purpose:** Counts non-empty cells
+```
+=COUNTA(A1:A10)
+```
+**Example:** If A1:A3 contains 1, "text", blank, then =COUNTA(A1:A3) returns 2
+
+### MAX / MIN
+**Purpose:** Returns maximum/minimum value
+```
+=MAX(A1:A10)
+=MIN(A1:A10)
+```
+**Example:** If A1:A3 contains 10, 30, 20, then =MAX(A1:A3) returns 30
+
+### ROUND
+**Purpose:** Rounds a number to specified decimal places
+```
+=ROUND(A1,2)
+=ROUND(3.14159,2)
+```
+**Example:** =ROUND(3.14159,2) returns 3.14
+
+### ABS
+**Purpose:** Returns absolute value
+```
+=ABS(A1)
+=ABS(-5)
+```
+**Example:** =ABS(-15) returns 15
+
+### POWER
+**Purpose:** Raises a number to a power
+```
+=POWER(2,3)
+=POWER(A1,2)
+```
+**Example:** =POWER(2,3) returns 8
+
+### SQRT
+**Purpose:** Returns square root
+```
+=SQRT(16)
+=SQRT(A1)
+```
+**Example:** =SQRT(25) returns 5
+
+## LOGICAL FUNCTIONS
+
+### IF
+**Purpose:** Returns one value if condition is true, another if false
+```
+=IF(A1>10,"High","Low")
+=IF(B1="","Empty","Has Value")
+```
+**Example:** =IF(A1>50,"Pass","Fail") - if A1=75, returns "Pass"
+
+### AND
+**Purpose:** Returns TRUE if all conditions are true
+```
+=AND(A1>10,B1<20)
+=IF(AND(A1>0,B1>0),"Both Positive","Not Both Positive")
+```
+**Example:** =AND(5>3,10<20) returns TRUE
+
+### OR
+**Purpose:** Returns TRUE if any condition is true
+```
+=OR(A1>10,B1<5)
+=IF(OR(A1="Yes",B1="Yes"),"At least one Yes","No Yes")
+```
+**Example:** =OR(5>10,3<5) returns TRUE
+
+### NOT
+**Purpose:** Reverses logical value
+```
+=NOT(A1>10)
+=IF(NOT(A1=""),"Has Value","Empty")
+```
+**Example:** =NOT(5>10) returns TRUE
+
+### IFS
+**Purpose:** Multiple IF conditions
+```
+=IFS(A1>=90,"A",A1>=80,"B",A1>=70,"C",TRUE,"F")
+```
+**Example:** =IFS(A1>=90,"Excellent",A1>=70,"Good",TRUE,"Needs Improvement")
+
+## TEXT FUNCTIONS
+
+### CONCATENATE / CONCAT
+**Purpose:** Joins text strings
+```
+=CONCATENATE(A1," ",B1)
+=CONCAT(A1,B1,C1)
+=A1&" "&B1
+```
+**Example:** If A1="John" and B1="Doe", then =A1&" "&B1 returns "John Doe"
+
+### LEFT / RIGHT / MID
+**Purpose:** Extracts characters from text
+```
+=LEFT(A1,3)
+=RIGHT(A1,2)
+=MID(A1,2,3)
+```
+**Example:** =LEFT("Hello",3) returns "Hel"
+
+### LEN
+**Purpose:** Returns length of text
+```
+=LEN(A1)
+=LEN("Hello World")
+```
+**Example:** =LEN("Excel") returns 5
+
+### UPPER / LOWER / PROPER
+**Purpose:** Changes text case
+```
+=UPPER(A1)
+=LOWER(A1)
+=PROPER(A1)
+```
+**Example:** =UPPER("hello") returns "HELLO"
+
+### TRIM
+**Purpose:** Removes extra spaces
+```
+=TRIM(A1)
+=TRIM("  Hello World  ")
+```
+**Example:** =TRIM("  Excel  ") returns "Excel"
+
+### SUBSTITUTE
+**Purpose:** Replaces text
+```
+=SUBSTITUTE(A1,"old","new")
+=SUBSTITUTE("Hello World","World","Excel")
+```
+**Example:** =SUBSTITUTE("Hello World","World","Excel") returns "Hello Excel"
+
+### FIND / SEARCH
+**Purpose:** Finds position of text (FIND is case-sensitive, SEARCH is not)
+```
+=FIND("e",A1)
+=SEARCH("hello",A1)
+```
+**Example:** =FIND("e","Hello") returns 2
+
+## DATE AND TIME FUNCTIONS
+
+### TODAY / NOW
+**Purpose:** Returns current date/date and time
+```
+=TODAY()
+=NOW()
+```
+**Example:** =TODAY() returns current date like 12/6/2025
+
+### DATE
+**Purpose:** Creates a date from year, month, day
+```
+=DATE(2025,12,25)
+=DATE(A1,B1,C1)
+```
+**Example:** =DATE(2025,6,12) returns 6/12/2025
+
+### YEAR / MONTH / DAY
+**Purpose:** Extracts parts from a date
+```
+=YEAR(A1)
+=MONTH(TODAY())
+=DAY("6/12/2025")
+```
+**Example:** =YEAR("6/12/2025") returns 2025
+
+### WEEKDAY
+**Purpose:** Returns day of week as number
+```
+=WEEKDAY(A1)
+=WEEKDAY(TODAY())
+```
+**Example:** =WEEKDAY("6/12/2025") returns 5 (Thursday)
+
+### DATEDIF
+**Purpose:** Calculates difference between dates
+```
+=DATEDIF(A1,B1,"Y")
+=DATEDIF("1/1/2020","1/1/2025","M")
+```
+**Example:** =DATEDIF("1/1/2020","1/1/2025","Y") returns 5
+
+## LOOKUP FUNCTIONS
+
+### VLOOKUP
+**Purpose:** Looks up value in first column, returns value from specified column
+```
+=VLOOKUP(A1,B:E,3,FALSE)
+=VLOOKUP("John",A:C,2,0)
+```
+**Example:** =VLOOKUP("Apple",A:C,2,FALSE) - finds "Apple" in column A, returns corresponding value from column B
+
+### HLOOKUP
+**Purpose:** Horizontal lookup
+```
+=HLOOKUP(A1,B1:F5,3,FALSE)
+```
+**Example:** Similar to VLOOKUP but searches horizontally
+
+### INDEX
+**Purpose:** Returns value at specific row and column
+```
+=INDEX(A:C,3,2)
+=INDEX(A1:C10,5,1)
+```
+**Example:** =INDEX(A1:C5,3,2) returns value from 3rd row, 2nd column
+
+### MATCH
+**Purpose:** Returns position of value in array
+```
+=MATCH("Apple",A:A,0)
+=MATCH(100,B:B,1)
+```
+**Example:** =MATCH("John",A:A,0) returns position of "John" in column A
+
+### XLOOKUP
+**Purpose:** More powerful lookup function (newer Excel versions)
+```
+=XLOOKUP(A1,B:B,C:C)
+=XLOOKUP("John",A:A,B:B,"Not Found")
+```
+**Example:** =XLOOKUP("Apple",A:A,B:B) finds "Apple" in column A, returns corresponding value from column B
+
+## STATISTICAL FUNCTIONS
+
+### MEDIAN
+**Purpose:** Returns middle value
+```
+=MEDIAN(A1:A10)
+```
+**Example:** =MEDIAN(1,2,3,4,5) returns 3
+
+### MODE
+**Purpose:** Returns most frequent value
+```
+=MODE(A1:A10)
+```
+**Example:** =MODE(1,2,2,3,3,3,4) returns 3
+
+### STDEV
+**Purpose:** Calculates standard deviation
+```
+=STDEV(A1:A10)
+```
+**Example:** =STDEV(1,2,3,4,5) returns 1.58
+
+### COUNTIF / COUNTIFS
+**Purpose:** Counts cells meeting criteria
+```
+=COUNTIF(A:A,">10")
+=COUNTIFS(A:A,">10",B:B,"Yes")
+```
+**Example:** =COUNTIF(A1:A10,">50") counts cells in A1:A10 greater than 50
+
+### SUMIF / SUMIFS
+**Purpose:** Sums cells meeting criteria
+```
+=SUMIF(A:A,">10",B:B)
+=SUMIFS(C:C,A:A,">10",B:B,"Yes")
+```
+**Example:** =SUMIF(A1:A10,">50",B1:B10) sums values in B where corresponding A value > 50
+
+### AVERAGEIF / AVERAGEIFS
+**Purpose:** Averages cells meeting criteria
+```
+=AVERAGEIF(A:A,">10")
+=AVERAGEIFS(C:C,A:A,">10",B:B,"Yes")
+```
+**Example:** =AVERAGEIF(A1:A10,">50") averages values in A1:A10 that are greater than 50
+
+## FINANCIAL FUNCTIONS
+
+### PMT
+**Purpose:** Calculates loan payment
+```
+=PMT(5%/12,60,100000)
+=PMT(A1/12,A2,A3)
+```
+**Example:** =PMT(0.05/12,60,100000) calculates monthly payment for $100,000 loan at 5% annual rate for 5 years
+
+### FV
+**Purpose:** Calculates future value
+```
+=FV(5%/12,60,-1000)
+```
+**Example:** =FV(0.05/12,60,-1000) calculates future value of $1000 monthly payments
+
+### PV
+**Purpose:** Calculates present value
+```
+=PV(5%/12,60,1000)
+```
+**Example:** =PV(0.05/12,60,1000) calculates present value of $1000 monthly payments
+
+## COMMON FORMULA COMBINATIONS
+
+### Nested IF
+```
+=IF(A1>=90,"A",IF(A1>=80,"B",IF(A1>=70,"C","F")))
+```
+
+### INDEX + MATCH (Alternative to VLOOKUP)
+```
+=INDEX(C:C,MATCH(A1,B:B,0))
+```
+
+### CONCATENATE with IF
+```
+=IF(A1<>"",A1&" - "&B1,"")
+```
+
+### SUMPRODUCT for Multiple Criteria
+```
+=SUMPRODUCT((A:A="Criteria1")*(B:B="Criteria2")*C:C)
+```
+
+### Dynamic Range with OFFSET
+```
+=SUM(OFFSET(A1,0,0,COUNT(A:A),1))
+```
+
+## TIPS FOR USING FORMULAS
+
+1. **Always start with =** sign
+2. **Use absolute references ($A$1)** when you don't want cell references to change when copying
+3. **Use F4** to toggle between relative and absolute references
+4. **Use Ctrl+Shift+Enter** for array formulas (older Excel versions)
+5. **Use named ranges** for easier formula reading
+6. **Break complex formulas** into smaller parts using helper columns
+7. **Use IFERROR** to handle errors gracefully: `=IFERROR(VLOOKUP(A1,B:C,2,0),"Not Found")`
+
+## ERROR HANDLING
+
+### IFERROR
+```
+=IFERROR(A1/B1,"Division Error")
+=IFERROR(VLOOKUP(A1,B:C,2,0),"Not Found")
+```
+
+### ISERROR / ISNA
+```
+=IF(ISERROR(A1/B1),"Error","OK")
+=IF(ISNA(VLOOKUP(A1,B:C,2,0)),"Not Found",VLOOKUP(A1,B:C,2,0))
+```
+
+This guide covers the most commonly used Excel formulas. Practice with real data to become proficient!
